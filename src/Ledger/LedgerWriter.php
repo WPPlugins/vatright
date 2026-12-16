@@ -4,10 +4,13 @@ namespace Vatright\Ledger;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Vatright\Checkout\InputGatherer;
 use Vatright\Checkout\TaxLocation;
 use Vatright\Domain\Decision;
 use Vatright\Domain\Line;
+use Vatright\Domain\LineDecision;
 use Vatright\Domain\Scheme;
+use Vatright\Orders\DecisionStore;
 use WC_Abstract_Order;
 use WC_Order;
 use WC_Order_Refund;
@@ -17,6 +20,8 @@ class LedgerWriter {
 
 	const DECISION_META = '_vatright_decision';
 	const FX_META       = '_vatright_fx';
+	const RATES_META    = '_vatright_rate_countries';
+	const SHIPPING_META = '_vatright_shipping_line';
 	const FX_RETRY_HOOK = 'vatright_ledger_fx_retry';
 	const AS_GROUP      = 'vatright';
 
@@ -107,8 +112,7 @@ class LedgerWriter {
 	}
 
 	private function decision( WC_Order $order ): ?Decision {
-		$raw = json_decode( (string) $order->get_meta( self::DECISION_META ), true );
-		return is_array( $raw ) ? Decision::from_array( $raw ) : null;
+		return DecisionStore::get( $order );
 	}
 
 	private function timestamp( ?\WC_DateTime $date ): DateTimeImmutable {
@@ -133,9 +137,11 @@ class LedgerWriter {
 		/** @var array<\WC_Order_Item_Product|\WC_Order_Item_Shipping|\WC_Order_Item_Fee> $items */
 		$items = $source->get_items( array( 'line_item', 'shipping', 'fee' ) );
 		foreach ( $items as $item ) {
-			$original = $source === $order ? $item->get_id() : (int) $item->get_meta( '_refunded_item_id' );
-			$follows  = $item instanceof \WC_Order_Item_Shipping ? TaxLocation::shipping_line( $decision ) : null;
-			$line     = $decision->line( (string) $original ) ?? $follows ?? ( $decision->lines()[0] ?? null );
+			$original = $source === $order ? $item : $order->get_item( (int) $item->get_meta( '_refunded_item_id' ), false );
+			$cart_key = $original ? (string) $original->get_meta( InputGatherer::LINE_KEY_META ) : '';
+			$line_key = '' !== $cart_key ? $cart_key : (string) ( $original ? $original->get_id() : (int) $item->get_meta( '_refunded_item_id' ) );
+			$follows  = $item instanceof \WC_Order_Item_Shipping ? $this->shipping_line( $order, $decision ) : null;
+			$line     = $decision->line( $line_key ) ?? $follows ?? ( $decision->lines()[0] ?? null );
 			$taxes    = array_filter(
 				(array) ( $item->get_taxes()['total'] ?? array() ),
 				static function ( $amount ): bool {
@@ -203,6 +209,7 @@ class LedgerWriter {
 		$shipping = (string) ( $data['customer']['shipping']['country'] ?? '' );
 		$reverse  = array( Scheme::REVERSE_CHARGE_SERVICES, Scheme::INTRA_EU_GOODS );
 		$fallback = in_array( TaxLocation::MISSING_FLAG, $decision->flags(), true );
+		$charged  = $fallback ? $this->rate_countries( $order, $buckets ) : array();
 
 		foreach ( $buckets as $bucket ) {
 			$line     = $bucket['line'];
@@ -231,7 +238,7 @@ class LedgerWriter {
 					'eur_rate'          => $fx,
 					'net_eur'           => null === $fx ? null : round( $bucket['net'] / $fx, 4 ),
 					'vat_eur'           => null === $fx ? null : round( $bucket['vat'] / $fx, 4 ),
-					'rate_missing'      => $fallback && null !== $line && self::charged_elsewhere( $bucket['rate_id'], $line->tax_country() ) ? 1 : 0,
+					'rate_missing'      => $fallback && null !== $line && self::charged_elsewhere( $charged, $bucket['rate_id'], $line->tax_country() ) ? 1 : 0,
 					'supply_at'         => $at->format( 'Y-m-d H:i:s' ),
 					'period'            => $period,
 					'relates_to_period' => $relates_to,
@@ -245,13 +252,62 @@ class LedgerWriter {
 	 * Whether the VAT on a row was charged at a rate of another country than
 	 * the line's tax country: the store's rate, charged because the tax tables
 	 * had no rate for the destination.
+	 *
+	 * @param array<int,string|null> $charged
 	 */
-	private static function charged_elsewhere( int $rate_id, string $tax_country ): bool {
-		if ( 0 === $rate_id ) {
-			return false;
+	private static function charged_elsewhere( array $charged, int $rate_id, string $tax_country ): bool {
+		return 0 !== $rate_id && isset( $charged[ $rate_id ] ) && $charged[ $rate_id ] !== $tax_country;
+	}
+
+	/**
+	 * The line shipping follows, fixed per decision on the first ledger write:
+	 * which line that is depends on the non-EU registrations setting, and a
+	 * later change to it mustn't move the shipping of a booked order.
+	 */
+	private function shipping_line( WC_Order $order, Decision $decision ): ?LineDecision {
+		$id     = (string) ( $decision->to_array()['id'] ?? '' );
+		$stored = $order->get_meta( self::SHIPPING_META );
+		if ( is_array( $stored ) && ( $stored['decision'] ?? null ) === $id && array_key_exists( 'line', $stored ) ) {
+			return null === $stored['line'] ? null : $decision->line( (string) $stored['line'] );
 		}
-		$rate = WC_Tax::_get_tax_rate( $rate_id );
-		return is_array( $rate ) && strtoupper( (string) $rate['tax_rate_country'] ) !== $tax_country;
+		$line = TaxLocation::shipping_line( $decision );
+		$order->update_meta_data(
+			self::SHIPPING_META,
+			array(
+				'decision' => $id,
+				'line'     => null === $line ? null : $line->key(),
+			)
+		);
+		$order->save_meta_data();
+		return $line;
+	}
+
+	/**
+	 * The country of each tax rate the order was charged at, fixed on the first
+	 * ledger write so editing or deleting a rate later doesn't change how the
+	 * order reports. A rate that no longer existed by then maps to null.
+	 *
+	 * @param array<string,array{rate_id:int}> $buckets
+	 * @return array<int,string|null>
+	 */
+	private function rate_countries( WC_Order $order, array $buckets ): array {
+		$stored  = $order->get_meta( self::RATES_META );
+		$charged = is_array( $stored ) ? $stored : array();
+		$added   = false;
+		foreach ( $buckets as $bucket ) {
+			$rate_id = (int) $bucket['rate_id'];
+			if ( 0 === $rate_id || array_key_exists( $rate_id, $charged ) ) {
+				continue;
+			}
+			$rate                = WC_Tax::_get_tax_rate( $rate_id );
+			$charged[ $rate_id ] = is_array( $rate ) ? strtoupper( (string) $rate['tax_rate_country'] ) : null;
+			$added               = true;
+		}
+		if ( $added ) {
+			$order->update_meta_data( self::RATES_META, $charged );
+			$order->save_meta_data();
+		}
+		return $charged;
 	}
 
 	/**

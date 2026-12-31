@@ -46,3 +46,28 @@
 	line-height: 1.5;
 	opacity: 0.8;
 }
+
+/* The legal note and consultation reference rows would otherwise widen the totals table past a phone screen. */
+.woocommerce-table--order-details tfoot td,
+.wc-block-order-confirmation-totals__table tfoot td {
+	overflow-wrap: anywhere;
+}
+
+.woocommerce-table--order-details tfoot .amount,
+.wc-block-order-confirmation-totals__table tfoot .amount {
+	white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+	/* Auto layout squeezes the totals column to a few characters beside a long product name. */
+	table.woocommerce-table--order-details,
+	table.wc-block-order-confirmation-totals__table {
+		table-layout: fixed;
+		width: 100%;
+	}
+
+	table.woocommerce-table--order-details tr > :is(th, td),
+	table.wc-block-order-confirmation-totals__table tr > :is(th, td) {
+		padding-inline: 0.5em;
+		font-size: 0.875rem;
+	}}

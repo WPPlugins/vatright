@@ -2,31 +2,110 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: VAT Right – EU VAT & OSS for WooCommerce 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vatright\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-18T21:19:48+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-30T21:39:13+00:00\n"
+"Project-Id-Version: VAT Right – EU VAT & OSS for WooCommerce 0.1.10\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vatright\n"
 "X-Domain: vatright\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: vatright.php
+#: vatright.php:3
 msgid "VAT Right – EU VAT & OSS for WooCommerce"
 msgstr ""
 
 #. Description of the plugin
-#: vatright.php
+#: vatright.php:4
 msgid "Decides, applies and records EU VAT treatment on every WooCommerce order."
 msgstr ""
 
 #. Author of the plugin
-#: vatright.php
+#: vatright.php:9
 msgid "Jean Galea"
+msgstr ""
+
+#: src/Account/RegistrationField.php:48
+#: src/Checkout/VatField.php:108
+#: src/Checkout/VatField.php:265
+#: src/Checkout/VatField.php:432
+#: src/Checkout/VatField.php:447
+#: src/Orders/MetaBox.php:134
+#: src/Privacy/Privacy.php:98
+#: src/Privacy/Privacy.php:151
+#: src/Reports/ComplianceExport.php:94
+#: src/Reports/EcSalesList.php:75
+#: src/Reports/ReportsScreen.php:103
+msgid "VAT number"
+msgstr ""
+
+#: src/Account/RegistrationField.php:48
+msgid "optional"
+msgstr ""
+
+#: src/Account/RegistrationField.php:68
+msgid "This does not look like a VAT number. Start it with the country code, for example DE123456789, or leave the field empty."
+msgstr ""
+
+#: src/Account/RegistrationField.php:73
+#: src/Checkout/VatField.php:217
+msgid "This VAT number is not valid. Correct it, or leave the field empty."
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:19
+msgid "INTRASTAT CN8 code"
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:20
+msgid "The eight-digit Combined Nomenclature commodity code, for the INTRASTAT report."
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:28
+#: src/Reports/IntrastatReport.php:115
+#: src/Reports/ReportsScreen.php:566
+msgid "Country of origin"
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:29
+msgid "Two-letter code of the country where the goods were made, for example PT."
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:37
+#: src/Reports/IntrastatReport.php:117
+#: src/Reports/ReportsScreen.php:568
+msgid "Net mass (kg)"
+msgstr ""
+
+#. translators: %s: the store's weight unit.
+#: src/Admin/ProductIntrastatFields.php:40
+#, php-format
+msgid "Mass of one unit without packaging, in kilograms. Left empty, the product weight is converted from %s."
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:51
+#: src/Reports/IntrastatReport.php:119
+#: src/Reports/ReportsScreen.php:570
+msgid "Supplementary units"
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:52
+msgid "Only for commodity codes that ask for a supplementary unit, such as pairs: how many one unit of this product holds."
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:69
+msgid "The CN8 code must be eight digits, so it was not saved."
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:76
+msgid "The country of origin is not a known country code, so it was not saved."
+msgstr ""
+
+#: src/Admin/ProductIntrastatFields.php:86
+msgid "Net mass and supplementary units must be numbers above zero, so they were not saved."
 msgstr ""
 
 #: src/Admin/ProductSupplyField.php:19
@@ -42,6 +121,7 @@ msgid "Automatic"
 msgstr ""
 
 #: src/Admin/ProductSupplyField.php:24
+#: src/Orders/MetaBox.php:233
 msgid "Goods"
 msgstr ""
 
@@ -54,7 +134,7 @@ msgid "Other service"
 msgstr ""
 
 #: src/Admin/RateMappingEditor.php:80
-#: src/Admin/RateMappingEditor.php:125
+#: src/Admin/RateMappingEditor.php:132
 msgid "Not mapped"
 msgstr ""
 
@@ -70,189 +150,332 @@ msgstr ""
 msgid "Zero rate"
 msgstr ""
 
-#: src/Admin/RateMappingEditor.php:156
+#. translators: %s: number of countries with a rate picked.
+#: src/Admin/RateMappingEditor.php:117
+#, php-format
+msgid "Rates by country (%s picked)"
+msgstr ""
+
+#: src/Admin/RateMappingEditor.php:164
 msgid "(super reduced)"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:77
+#: src/Admin/SettingsSection.php:78
 msgid "VAT Right"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:101
+#: src/Admin/SettingsSection.php:102
 msgid "Tax class mapping"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:102
+#: src/Admin/SettingsSection.php:103
 msgid "Choose which EU rate each tax class follows. For reduced rates, pick the rate for each country from the EU list. Rates are only applied when you review and apply them in the rates table below."
 msgstr ""
 
-#: src/Admin/SettingsSection.php:135
+#: src/Admin/SettingsSection.php:136
 msgid "Store"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:142
+#: src/Admin/SettingsSection.php:143
+#: src/Migration/ImportScreen.php:96
+#: src/Orders/MetaBox.php:135
 msgid "Store VAT number"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:144
+#: src/Admin/SettingsSection.php:145
 msgid "Sent to VIES as the requester, which returns a consultation number as proof of each check."
 msgstr ""
 
-#: src/Admin/SettingsSection.php:149
+#: src/Admin/SettingsSection.php:150
+#: src/Migration/ImportScreen.php:96
+msgid "UK store VAT number"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:152
+msgid "Optional. Shown on orders from UK customers instead of the number above, and sent to HMRC as the requester. Leave it empty to use one number everywhere."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:157
 msgid "Report currency"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:158
+#: src/Admin/SettingsSection.php:166
 msgid "VAT number validation"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:165
+#: src/Admin/SettingsSection.php:173
 msgid "When a registry is unavailable"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:169
+#: src/Admin/SettingsSection.php:177
 msgid "Accept the order, charge VAT and flag it"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:170
+#: src/Admin/SettingsSection.php:178
 msgid "Accept the order, exempt VAT and re-check later"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:171
+#: src/Admin/SettingsSection.php:179
 msgid "Do not accept the order"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:173
-msgid "Charging VAT and flagging the order is the safe choice: you can refund the VAT once the number validates."
+#: src/Admin/SettingsSection.php:181
+msgid "Charging VAT and flagging the order is the safe choice: you can refund the VAT once the number validates. Exempting while a registry is down lets anyone enter a made-up number for that country, and the VAT is yours to recover if the re-check fails."
 msgstr ""
 
-#: src/Admin/SettingsSection.php:179
+#: src/Admin/SettingsSection.php:187
+msgid "Sell to businesses only"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:191
+msgid "Off: a VAT number is optional"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:192
+msgid "Require a valid VAT number from every customer"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:193
+msgid "Require a valid VAT number from customers billing in the EU"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:194
+msgid "Require a valid VAT number from customers billing in the countries chosen below"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:196
+msgid "The customer has to enter a VAT number that its registry confirms before the order is accepted, on the block and the classic checkout. A registry outage follows \"When a registry is unavailable\" above: \"Do not accept the order\" refuses the order, while the two other choices accept it with VAT charged or exempted and flagged for a re-check. A number the registry has not checked, because no registry covers its country or the lookup was turned away for load, is never accepted unchecked."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:202
+msgid "Business-only countries"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:208
+msgid "Used when the setting above is \"chosen countries\". The country is the customer's billing country."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:214
 msgid "Keep valid results for (days)"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:189
+#: src/Admin/SettingsSection.php:224
 msgid "Self-certification"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:189
+#: src/Admin/SettingsSection.php:224
 msgid "Ask digital customers to confirm their country when the evidence conflicts"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:190
-msgid "Domestic B2B"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:190
-msgid "Allow VAT exemption for valid numbers from the store country"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:191
-msgid "Revalidation emails"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:191
-msgid "Email the admin when a number validates after the order was placed"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:197
-msgid "Tax treatment"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:201
-msgid "OSS"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:201
-msgid "I am registered for the One Stop Shop (always charge destination VAT)"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:202
-msgid "Fixed prices"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:202
-msgid "Keep gross prices the same in every EU country (prices entered with tax)"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:216
-msgid "HMRC (optional)"
-msgstr ""
-
-#: src/Admin/SettingsSection.php:217
-msgid "Credentials from your own HMRC Developer Hub application. Without them GB numbers are format-checked only."
-msgstr ""
-
-#: src/Admin/SettingsSection.php:221
-msgid "Client ID"
+#: src/Admin/SettingsSection.php:225
+msgid "Require confirmation"
 msgstr ""
 
 #: src/Admin/SettingsSection.php:225
-msgid "Client secret"
+msgid "Block checkout until the customer confirms their country (needs Self-certification). When off, a digital sale with conflicting location evidence is charged for the billing country and flagged."
 msgstr ""
 
-#: src/Admin/SettingsSection.php:228
-msgid "Saved. Leave empty to keep it."
+#: src/Admin/SettingsSection.php:226
+msgid "Domestic B2B"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:229
-msgid "The saved secret is never shown. Clear the client ID to remove it."
+#: src/Admin/SettingsSection.php:226
+msgid "Allow VAT exemption for valid numbers from the store country"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:230
+msgid "Company name"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:233
+msgid "Refuse the order when the company name doesn't match the registry"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:234
+msgid "The company name from the billing address is sent to VIES with the VAT number, and the customer is asked to use the name registered for that number. Spain's registry judges the name itself; for other countries the name is compared with the one VIES returns, ignoring case, accents, punctuation and legal forms such as GmbH or S.A. The company name is required while this is on. When the registry returns no name, the order is accepted."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:237
+msgid "Registration form"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:237
+msgid "Add an optional VAT number field to the My Account registration form"
 msgstr ""
 
 #: src/Admin/SettingsSection.php:238
+msgid "Revalidation emails"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:238
+msgid "Email the admin when a number validates after the order was placed"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:244
+msgid "Tax treatment"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:248
+msgid "OSS"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:248
+msgid "I am registered for the One Stop Shop (always charge destination VAT)"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:252
+msgid "OSS threshold warning (%)"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:256
+msgid "Email the store admin when cross-border EU consumer sales reach this share of the EUR 10,000 threshold. A second email goes out when they pass it. Each email is sent once a year. Edit or turn them off under WooCommerce > Settings > Emails."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:266
+msgid "No VAT-chargeable sales to"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:272
+msgid "For countries you are not registered for VAT in. Checkout stops when the cart holds a product VAT would be charged on there, so customers can still buy products that carry no VAT, such as business purchases with a valid VAT number."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:278
+msgid "Registered for VAT in"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:282
+msgid "United Kingdom"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:283
+msgid "Norway"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:284
+msgid "Switzerland"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:288
+msgid "Sales to consumers in these countries are charged the rates in your tax tables for that country. A customer with a valid VAT number from the country is not charged."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:291
+msgid "Fixed prices"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:291
+msgid "Keep gross prices the same in every EU country (prices entered with tax)"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:295
+msgid "VAT-exempt roles"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:301
+msgid "Orders from customers with these roles are VAT-exempt. A user role is not a basis for VAT exemption under EU VAT law on its own, so you are responsible for making sure each exemption is correct, for example that these accounts are checked VAT-registered businesses. The role is recorded on every order it exempts. Leave empty to exempt nobody. While registration is open, the role new sign-ups get, including new WooCommerce customers, can't be used here."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:317
+msgid "HMRC (optional)"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:318
+msgid "Credentials from your own HMRC Developer Hub application. Without them GB numbers are format-checked only."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:322
+msgid "Client ID"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:326
+msgid "Client secret"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:329
+msgid "Saved. Leave empty to keep it."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:330
+msgid "The saved secret is never shown. Clear the client ID to remove it."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:339
 msgid "Data"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:245
+#: src/Admin/SettingsSection.php:346
+msgid "Invoice plugins"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:349
+msgid "Also save the VAT number in the order fields other invoice plugins read"
+msgstr ""
+
+#: src/Admin/SettingsSection.php:350
+msgid "Writes _billing_vat_number and _vat_number_is_valid, the fields WooCommerce EU VAT Number used, so invoice plugins built for it keep showing the number and the zero-rated note. A field another plugin filled is never replaced, and nothing is written while that plugin is active."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:356
 msgid "Keep VAT records for (years)"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:255
+#: src/Admin/SettingsSection.php:366
 msgid "Uninstall"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:255
+#: src/Admin/SettingsSection.php:366
 msgid "Delete all plugin data when the plugin is deleted"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:296
+#. translators: %s: role name.
+#: src/Admin/SettingsSection.php:411
+#, php-format
+msgid "The \"%s\" role is what new sign-ups get, so it can't be VAT-exempt: anyone could register and skip VAT. Give your business customers their own role instead."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:435
 msgid "Setup check"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:298
+#: src/Admin/SettingsSection.php:437
 msgid "Nothing to fix."
 msgstr ""
 
-#: src/Admin/SettingsSection.php:307
+#: src/Admin/SettingsSection.php:446
 msgid "Fix"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:354
+#: src/Admin/SettingsSection.php:493
 msgid "Turn on \"Enable tax rates and calculations\""
 msgstr ""
 
-#: src/Admin/SettingsSection.php:354
+#: src/Admin/SettingsSection.php:493
 msgid "Open the VAT Right setup check"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:414
+#: src/Admin/SettingsSection.php:573
+msgid "The UK store VAT number does not look like a GB number, so it was not saved."
+msgstr ""
+
+#: src/Admin/SettingsSection.php:586
 msgid "The store VAT number does not look valid, so it was not saved."
 msgstr ""
 
 #. translators: 1: canonical VAT number, 2: registry result.
-#: src/Admin/SettingsSection.php:423
+#: src/Admin/SettingsSection.php:595
 #, php-format
 msgid "Store VAT number saved as %1$s. %2$s"
 msgstr ""
 
-#: src/Admin/SettingsSection.php:451
+#: src/Admin/SettingsSection.php:622
 msgid "VIES confirms the number is registered."
 msgstr ""
 
-#: src/Admin/SettingsSection.php:453
+#: src/Admin/SettingsSection.php:624
 msgid "VIES does not know this number. Check it before you rely on it."
 msgstr ""
 
-#: src/Admin/SettingsSection.php:455
+#: src/Admin/SettingsSection.php:626
 msgid "VIES could not be reached, so the number was not checked."
 msgstr ""
 
@@ -290,357 +513,719 @@ msgstr ""
 msgid "Orders needed a VAT rate your tax tables do not have, so your own country's rate was charged instead: %s. Add the missing rates."
 msgstr ""
 
-#: src/Admin/SetupCheck.php:98
+#. translators: %s: comma-separated country codes.
+#: src/Admin/SetupCheck.php:104
+#, php-format
+msgid "The store is marked as registered for VAT in %s, but your tax tables have no rate for it, so sales there are charged no VAT. Add the rate."
+msgid_plural "The store is marked as registered for VAT in %s, but your tax tables have no rates for them, so sales there are charged no VAT. Add the rates."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: comma-separated country codes.
+#: src/Admin/SetupCheck.php:123
+#, php-format
+msgid "Your tax tables have rates for %s, but the store is not marked as registered for VAT there, so sales to these countries are charged no VAT. Mark the store as registered under Tax treatment if you are."
+msgstr ""
+
+#: src/Admin/SetupCheck.php:131
 msgid "A tax rate applies to every country (*). It would charge VAT on sales outside the EU."
 msgstr ""
 
-#: src/Admin/SetupCheck.php:102
+#: src/Admin/SetupCheck.php:135
 msgid "Your store VAT number is not set, so VIES cannot give you consultation numbers as proof of validation."
 msgstr ""
 
-#: src/Admin/SetupCheck.php:106
+#: src/Admin/SetupCheck.php:139
 msgid "Geolocation is off, so digital sales have one piece of location evidence fewer."
 msgstr ""
 
+#: src/Admin/SetupCheck.php:144
+msgid "Customers whose location evidence conflicts are asked to confirm their country, but checkout does not wait for the answer. Turn on \"Require confirmation\" to hold the order until they do."
+msgstr ""
+
 #. translators: %s: comma-separated country codes.
-#: src/Admin/SetupCheck.php:116
+#: src/Admin/SetupCheck.php:154
 #, php-format
 msgid "VIES reports these member states as unavailable right now: %s."
 msgstr ""
 
-#: src/Admin/SetupCheck.php:124
+#: src/Admin/SetupCheck.php:162
 msgid "No HMRC credentials, so GB VAT numbers are format-checked only. This never changes the VAT charged."
 msgstr ""
 
-#: src/Checkout/CheckoutDecider.php:66
+#: src/Checkout/B2bOnly.php:63
+msgid "This shop sells to businesses only. Enter a valid VAT number to place your order."
+msgstr ""
+
+#: src/Checkout/B2bOnly.php:66
+msgid "This VAT number is not valid, and this shop sells to businesses only. Correct the number to place your order."
+msgstr ""
+
+#: src/Checkout/B2bOnly.php:69
+msgid "This shop sells to businesses only, and too many VAT numbers are being checked right now. Try again in a few minutes."
+msgstr ""
+
+#: src/Checkout/B2bOnly.php:72
+msgid "This shop sells to businesses only, and we could not check your VAT number with the tax authority just now. Check the number or try again in a few minutes."
+msgstr ""
+
+#: src/Checkout/CheckoutDecider.php:103
 msgid "This VAT number is not valid. Correct it, or leave the field empty to pay with VAT."
 msgstr ""
 
-#: src/Checkout/CheckoutDecider.php:68
+#: src/Checkout/CheckoutDecider.php:105
 msgid "We could not check your VAT number with the tax authority just now. Try again in a few minutes, or leave the field empty to pay with VAT."
 msgstr ""
 
-#: src/Checkout/CheckoutDecider.php:70
+#: src/Checkout/CheckoutDecider.php:108
+msgid "The company name does not match the name registered for this VAT number. Enter the company name exactly as it is registered for that number."
+msgstr ""
+
+#: src/Checkout/CheckoutDecider.php:110
+msgid "The company name does not match the name registered for this VAT number. Enter the company name exactly as it is registered for that number, or leave the VAT number empty to pay with VAT."
+msgstr ""
+
+#: src/Checkout/CheckoutDecider.php:113
+msgid "Enter your company name, exactly as it is registered for this VAT number."
+msgstr ""
+
+#: src/Checkout/CheckoutDecider.php:115
+msgid "Enter your company name, exactly as it is registered for this VAT number, or leave the VAT number empty to pay with VAT."
+msgstr ""
+
+#: src/Checkout/CheckoutDecider.php:117
+msgid "Some products in your cart can't be sold with VAT to your country. Remove them to continue."
+msgstr ""
+
+#: src/Checkout/CheckoutDecider.php:119
+msgid "Your billing country and your location do not match. Confirm the country you are located in to continue."
+msgstr ""
+
+#: src/Checkout/CheckoutDecider.php:121
 msgid "Your VAT details could not be accepted."
 msgstr ""
 
 #. translators: %s: country name
-#: src/Checkout/StoreApiExtension.php:174
+#: src/Checkout/StoreApiExtension.php:182
 #, php-format
 msgid "I confirm I am located in %s."
 msgstr ""
 
-#: src/Checkout/StoreApiExtension.php:187
+#: src/Checkout/StoreApiExtension.php:198
+msgid "No VAT is charged on this order."
+msgstr ""
+
+#: src/Checkout/StoreApiExtension.php:202
 msgid "VAT number verified. Reverse charge applies."
 msgstr ""
 
-#: src/Checkout/StoreApiExtension.php:189
+#: src/Checkout/StoreApiExtension.php:204
 msgid "Your VAT number could not be checked just now. No VAT is charged for now and the number will be checked again."
 msgstr ""
 
-#: src/Checkout/StoreApiExtension.php:192
+#: src/Checkout/StoreApiExtension.php:207
 msgid "VAT is charged on sales to businesses in the shop's own country."
 msgstr ""
 
-#: src/Checkout/StoreApiExtension.php:195
+#: src/Checkout/StoreApiExtension.php:210
 msgid "This VAT number does not match your billing country, so VAT is charged."
 msgstr ""
 
-#: src/Checkout/StoreApiExtension.php:200
+#: src/Checkout/StoreApiExtension.php:215
 msgid "VAT number verified. Reverse charge applies to part of this order."
 msgstr ""
 
-#: src/Checkout/StoreApiExtension.php:203
+#: src/Checkout/StoreApiExtension.php:218
 msgid "VAT number verified. VAT is charged on this order."
 msgstr ""
 
-#: src/Checkout/StoreApiExtension.php:209
+#: src/Checkout/StoreApiExtension.php:224
 msgid "Your VAT number could not be checked just now, so VAT is charged on this order."
 msgstr ""
 
-#: src/Checkout/StoreApiExtension.php:212
+#: src/Checkout/StoreApiExtension.php:227
 msgid "Your VAT number has not been checked yet. VAT is charged until it is."
 msgstr ""
 
-#: src/Checkout/StoreApiExtension.php:214
+#: src/Checkout/StoreApiExtension.php:229
 msgid "This VAT number cannot be checked automatically, so VAT is charged."
 msgstr ""
 
-#: src/Checkout/VatField.php:100
-#: src/Checkout/VatField.php:192
-#: src/Checkout/VatField.php:286
-#: src/Checkout/VatField.php:301
-#: src/Orders/MetaBox.php:129
-#: src/Privacy/Privacy.php:95
-#: src/Privacy/Privacy.php:148
-#: src/Reports/EcSalesList.php:66
-#: src/Reports/ReportsScreen.php:85
-msgid "VAT number"
+#: src/Checkout/VatField.php:212
+msgid "This does not look like a VAT number. Check it, or leave the field empty."
 msgstr ""
 
-#: src/Checkout/VatField.php:159
+#: src/Checkout/VatField.php:213
 msgid "This does not look like a VAT number. Check it, or leave the field empty to pay with VAT."
 msgstr ""
 
-#: src/Orders/InvoiceText.php:34
-msgid "Customer VAT number"
+#: src/Checkout/VatField.php:280
+msgid "Your VAT number and company name are sent to the official tax registry for its country, such as the EU's VIES service, to confirm them before VAT is removed."
 msgstr ""
 
-#: src/Orders/InvoiceText.php:43
-msgid "VAT note"
+#: src/Checkout/VatField.php:282
+msgid "Your VAT number is sent to the official tax registry for its country, such as the EU's VIES service, to confirm it before VAT is removed."
 msgstr ""
 
-#: src/Orders/InvoiceText.php:52
-msgid "VAT number consultation reference"
+#: src/Ledger/ThresholdEmail.php:26
+msgid "OSS threshold warning"
 msgstr ""
 
-#: src/Orders/InvoiceText.php:62
-msgid "Reverse charge: VAT to be accounted for by the recipient, Article 196 Council Directive 2006/112/EC"
+#: src/Ledger/ThresholdEmail.php:27
+msgid "Sent to the store admin when cross-border EU consumer sales reach the warning share of the EUR 10,000 OSS threshold, and again when they pass it. Each email goes out once a year."
 msgstr ""
 
-#: src/Orders/InvoiceText.php:65
-msgid "Exempt intra-Community supply of goods, Article 138 Council Directive 2006/112/EC"
+#: src/Ledger/ThresholdEmail.php:42
+msgid "[{site_title}]: OSS threshold {status} in {year}"
 msgstr ""
 
-#: src/Orders/MetaBox.php:31
-msgid "EU VAT"
+#: src/Ledger/ThresholdEmail.php:46
+msgid "OSS threshold {status}"
 msgstr ""
 
-#: src/Orders/MetaBox.php:44
-msgid "No VAT decision is recorded for this order."
+#: src/Ledger/ThresholdEmail.php:60
+msgid "crossed"
 msgstr ""
 
-#: src/Orders/MetaBox.php:65
-msgid "Re-check VAT number now"
+#: src/Ledger/ThresholdEmail.php:62
+#, php-format
+msgid "at %d%%"
 msgstr ""
 
-#: src/Orders/MetaBox.php:73
+#: src/Migration/ImportScreen.php:43
+msgid "Import from another VAT plugin"
+msgstr ""
+
+#: src/Migration/ImportScreen.php:44
+msgid "VAT numbers another VAT plugin saved on orders and customers, copied into VAT Right so invoices, reports and checkout keep them. Numbers VAT Right already holds are kept, and the other plugin's data is left as it is."
+msgstr ""
+
+#. translators: 1: number of orders, 2: number of customers
+#: src/Migration/ImportScreen.php:50
+#, php-format
+msgid "Import running: %1$d orders and %2$d customers imported so far."
+msgstr ""
+
+#. translators: 1: number of orders, 2: number of customers, 3: number of settings
+#: src/Migration/ImportScreen.php:59
+#, php-format
+msgid "Last import: %1$d orders, %2$d customers and %3$d settings."
+msgstr ""
+
+#: src/Migration/ImportScreen.php:67
+msgid "Found"
+msgstr ""
+
+#: src/Migration/ImportScreen.php:67
+msgid "With a VAT number"
+msgstr ""
+
+#: src/Migration/ImportScreen.php:67
+msgid "To import"
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Migration/ImportScreen.php:71
+#, php-format
+msgid "%s (inactive)"
+msgstr ""
+
+#. translators: %s: plugin name
+#: src/Migration/ImportScreen.php:79
+#, php-format
+msgid "Orders from %s"
+msgstr ""
+
+#: src/Migration/ImportScreen.php:89
+msgid "Customers"
+msgstr ""
+
+#: src/Migration/ImportScreen.php:104
+msgid "Import"
+msgstr ""
+
+#: src/Migration/ImportScreen.php:112
+#: src/Orders/MetaBox.php:77
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: src/Orders/MetaBox.php:78
-#: src/Reports/RestController.php:146
+#. translators: %s: the customer's VAT number
+#: src/Orders/BillingAddress.php:53
+#, php-format
+msgid "VAT number: %s"
+msgstr ""
+
+#: src/Orders/BulkRecheck.php:41
+msgid "Re-check VAT numbers"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Orders/BulkRecheck.php:92
+#, php-format
+msgid "%d order is queued for a VAT number re-check. The result is added to its order notes."
+msgid_plural "%d orders are queued for a VAT number re-check. The results are added to their order notes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Orders/InvoiceText.php:40
+msgid "Our VAT number"
+msgstr ""
+
+#: src/Orders/InvoiceText.php:56
+msgid "VAT note"
+msgstr ""
+
+#: src/Orders/InvoiceText.php:65
+msgid "VAT number consultation reference"
+msgstr ""
+
+#: src/Orders/InvoiceText.php:100
+msgid "Reverse charge: VAT to be accounted for by the recipient, Article 196 Council Directive 2006/112/EC"
+msgstr ""
+
+#: src/Orders/InvoiceText.php:103
+msgid "Exempt intra-Community supply of goods, Article 138 Council Directive 2006/112/EC"
+msgstr ""
+
+#: src/Orders/MetaBox.php:35
+msgid "EU VAT"
+msgstr ""
+
+#: src/Orders/MetaBox.php:48
+msgid "No VAT decision is recorded for this order."
+msgstr ""
+
+#: src/Orders/MetaBox.php:69
+msgid "Re-check VAT number now"
+msgstr ""
+
+#: src/Orders/MetaBox.php:82
+#: src/Reports/RestController.php:226
 msgid "Order not found."
 msgstr ""
 
-#: src/Orders/MetaBox.php:96
+#: src/Orders/MetaBox.php:100
 msgid "The VAT number or billing country changed since this decision was recorded. Recalculate taxes to update it."
 msgstr ""
 
-#: src/Orders/MetaBox.php:124
+#: src/Orders/MetaBox.php:128
+#: src/Reports/ComplianceExport.php:90
 msgid "Billing country"
 msgstr ""
 
-#: src/Orders/MetaBox.php:125
+#: src/Orders/MetaBox.php:129
+#: src/Reports/ComplianceExport.php:91
 msgid "Shipping country"
 msgstr ""
 
-#: src/Orders/MetaBox.php:126
+#: src/Orders/MetaBox.php:130
 msgid "Local pickup"
 msgstr ""
 
-#: src/Orders/MetaBox.php:126
+#: src/Orders/MetaBox.php:130
 msgid "Yes"
 msgstr ""
 
-#: src/Orders/MetaBox.php:126
+#: src/Orders/MetaBox.php:130
 msgid "No"
 msgstr ""
 
-#: src/Orders/MetaBox.php:127
-msgid "Billing company"
-msgstr ""
-
-#: src/Orders/MetaBox.php:128
-msgid "VAT number as typed"
-msgstr ""
-
-#: src/Orders/MetaBox.php:130
-msgid "Registry answer"
-msgstr ""
-
 #: src/Orders/MetaBox.php:131
-msgid "Registry"
+msgid "Exempt customer roles"
 msgstr ""
 
 #: src/Orders/MetaBox.php:132
-#: src/Privacy/Privacy.php:99
-msgid "Registered name"
+msgid "Billing company"
 msgstr ""
 
 #: src/Orders/MetaBox.php:133
-#: src/Privacy/Privacy.php:103
-msgid "Registered address"
-msgstr ""
-
-#: src/Orders/MetaBox.php:134
-msgid "Consultation reference"
-msgstr ""
-
-#: src/Orders/MetaBox.php:135
-msgid "Checked at"
+msgid "VAT number as typed"
 msgstr ""
 
 #: src/Orders/MetaBox.php:136
+msgid "Registry answer"
+msgstr ""
+
+#: src/Orders/MetaBox.php:137
+#: src/Reports/ComplianceExport.php:95
+msgid "Registry"
+msgstr ""
+
+#: src/Orders/MetaBox.php:138
+#: src/Privacy/Privacy.php:102
+msgid "Registered name"
+msgstr ""
+
+#: src/Orders/MetaBox.php:139
+#: src/Privacy/Privacy.php:106
+msgid "Registered address"
+msgstr ""
+
+#: src/Orders/MetaBox.php:140
+msgid "Consultation reference"
+msgstr ""
+
+#: src/Orders/MetaBox.php:141
+#: src/Reports/ComplianceExport.php:97
+msgid "Checked at"
+msgstr ""
+
+#: src/Orders/MetaBox.php:142
 msgid "Location evidence"
 msgstr ""
 
+#. translators: %s: country code.
 #: src/Orders/MetaBox.php:147
-msgid "Decided at"
+#, php-format
+msgid "billing %s"
+msgstr ""
+
+#. translators: %s: country code.
+#: src/Orders/MetaBox.php:149
+#, php-format
+msgid "shipping %s"
+msgstr ""
+
+#. translators: %s: country code.
+#: src/Orders/MetaBox.php:151
+#, php-format
+msgid "IP %s"
+msgstr ""
+
+#. translators: %s: country code.
+#: src/Orders/MetaBox.php:153
+#, php-format
+msgid "self-certified %s"
 msgstr ""
 
 #: src/Orders/MetaBox.php:157
+msgid "Decided at"
+msgstr ""
+
+#: src/Orders/MetaBox.php:167
 msgid "Line"
 msgstr ""
 
 #. translators: 1: supply type, 2: place of supply country, 3: country whose VAT rate applies, 4: scheme
-#: src/Orders/MetaBox.php:160
+#: src/Orders/MetaBox.php:170
 #, php-format
 msgid "%1$s, supplied in %2$s, VAT of %3$s, %4$s"
 msgstr ""
 
-#: src/Orders/MetaBox.php:178
+#: src/Orders/MetaBox.php:188
 msgid "Decision log"
 msgstr ""
 
-#: src/Orders/MetaBox.php:180
+#: src/Orders/MetaBox.php:190
 msgid "When (UTC)"
 msgstr ""
 
-#: src/Orders/MetaBox.php:180
+#: src/Orders/MetaBox.php:190
 msgid "Trigger"
 msgstr ""
 
-#: src/Orders/MetaBox.php:180
+#: src/Orders/MetaBox.php:190
 msgid "User"
 msgstr ""
 
-#: src/Orders/MetaBox.php:180
+#: src/Orders/MetaBox.php:190
+#: src/Reports/ComplianceExport.php:100
 msgid "Rule"
 msgstr ""
 
-#: src/Orders/MetaBox.php:180
+#: src/Orders/MetaBox.php:190
+#: src/Reports/ComplianceExport.php:101
 msgid "Flags"
 msgstr ""
 
-#: src/Orders/MetaBox.php:194
-msgid "Customer outside the EU: no EU VAT."
-msgstr ""
-
-#: src/Orders/MetaBox.php:196
-msgid "Delivery to a territory outside the EU VAT area: no EU VAT."
-msgstr ""
-
-#: src/Orders/MetaBox.php:198
-msgid "Domestic sale: VAT of the store country."
-msgstr ""
-
-#: src/Orders/MetaBox.php:200
-msgid "Domestic business customer: VAT charged, a number from the store country never exempts."
-msgstr ""
-
-#: src/Orders/MetaBox.php:202
-msgid "Domestic business customer with a valid VAT number: exempt, as allowed in the settings."
-msgstr ""
-
-#: src/Orders/MetaBox.php:204
-msgid "Goods to a business in another EU country with a valid VAT number: exempt intra-Community supply (Article 138)."
-msgstr ""
-
-#: src/Orders/MetaBox.php:206
-msgid "Services to a business in another EU country with a valid VAT number: reverse charge (Article 196)."
-msgstr ""
-
-#: src/Orders/MetaBox.php:208
-msgid "Consumer in another EU country, below the distance-selling threshold: VAT of the store country."
-msgstr ""
-
-#: src/Orders/MetaBox.php:210
-msgid "Consumer in another EU country: VAT of the destination country."
+#: src/Orders/MetaBox.php:211
+#: src/Orders/OrdersColumn.php:192
+msgid "Valid"
 msgstr ""
 
 #: src/Orders/MetaBox.php:212
-msgid "Service to a consumer: VAT of the store country."
+#: src/Orders/OrdersColumn.php:195
+msgid "Invalid"
+msgstr ""
+
+#: src/Orders/MetaBox.php:213
+msgid "Registry unavailable"
 msgstr ""
 
 #: src/Orders/MetaBox.php:214
-msgid "The VAT number belongs to a different country than the billing address: VAT charged."
+#: src/Orders/OrdersColumn.php:197
+msgid "Not checked"
 msgstr ""
 
-#: src/Orders/MetaBox.php:216
-msgid "Collected in store: VAT of the store country."
-msgstr ""
-
-#: src/Orders/MetaBox.php:218
-msgid "The VAT number could not be checked: VAT charged until it is."
-msgstr ""
-
-#: src/Orders/MetaBox.php:220
-msgid "The VAT number could not be checked: exempt until it is."
-msgstr ""
-
-#: src/Orders/MetaBox.php:222
-msgid "The VAT number could not be checked: the order was refused."
+#: src/Orders/MetaBox.php:215
+msgid "Wrong format"
 msgstr ""
 
 #: src/Orders/MetaBox.php:224
-msgid "The VAT number is not valid: VAT charged."
+msgid "Brreg (Norway)"
+msgstr ""
+
+#: src/Orders/MetaBox.php:225
+msgid "UID register (Switzerland)"
 msgstr ""
 
 #: src/Orders/MetaBox.php:226
-msgid "Non-EU VAT number recorded: no EU VAT."
+msgid "Format check only"
+msgstr ""
+
+#: src/Orders/MetaBox.php:234
+msgid "Digital"
+msgstr ""
+
+#: src/Orders/MetaBox.php:235
+msgid "Service"
+msgstr ""
+
+#: src/Orders/MetaBox.php:242
+msgid "Reverse charge on services"
+msgstr ""
+
+#: src/Orders/MetaBox.php:243
+msgid "Intra-Community supply of goods"
+msgstr ""
+
+#: src/Orders/MetaBox.php:244
+#: src/Orders/OrdersColumn.php:122
+#: src/Orders/OrdersColumn.php:144
+msgid "OSS destination"
+msgstr ""
+
+#: src/Orders/MetaBox.php:245
+#: src/Orders/OrdersColumn.php:125
+#: src/Orders/OrdersColumn.php:146
+msgid "Origin"
+msgstr ""
+
+#: src/Orders/MetaBox.php:246
+#: src/Orders/OrdersColumn.php:130
+#: src/Orders/OrdersColumn.php:148
+msgid "Domestic"
 msgstr ""
 
 #: src/Orders/MetaBox.php:247
-msgid "The VAT number was checked later and is valid. VAT was charged at checkout."
+msgid "Export"
 msgstr ""
 
 #: src/Orders/MetaBox.php:248
-msgid "The VAT number was checked later and is valid: exempt."
+msgid "Outside the EU VAT area"
 msgstr ""
 
-#: src/Orders/MetaBox.php:252
-msgid "The VAT number was checked later and is not valid: VAT charged."
+#: src/Orders/MetaBox.php:249
+msgid "Role exemption"
 msgstr ""
 
-#: src/Orders/MetaBox.php:253
-msgid "The VAT number was checked later and is not valid, but no VAT was charged."
+#: src/Orders/MetaBox.php:250
+msgid "Mixed"
+msgstr ""
+
+#: src/Orders/MetaBox.php:257
+msgid "Cart"
+msgstr ""
+
+#: src/Orders/MetaBox.php:258
+msgid "Checkout"
+msgstr ""
+
+#: src/Orders/MetaBox.php:259
+msgid "Admin"
+msgstr ""
+
+#: src/Orders/MetaBox.php:260
+msgid "Automatic re-check"
 msgstr ""
 
 #: src/Orders/MetaBox.php:261
+msgid "Renewal"
+msgstr ""
+
+#: src/Orders/MetaBox.php:262
+msgid "Added after the order"
+msgstr ""
+
+#: src/Orders/MetaBox.php:270
+msgid "Customer outside the EU: no EU VAT."
+msgstr ""
+
+#: src/Orders/MetaBox.php:272
+msgid "Delivery to a territory outside the EU VAT area: no EU VAT."
+msgstr ""
+
+#: src/Orders/MetaBox.php:274
+msgid "Domestic sale: VAT of the store country."
+msgstr ""
+
+#: src/Orders/MetaBox.php:276
+msgid "Domestic business customer: VAT charged, a number from the store country never exempts."
+msgstr ""
+
+#: src/Orders/MetaBox.php:278
+msgid "Domestic business customer with a valid VAT number: exempt, as allowed in the settings."
+msgstr ""
+
+#: src/Orders/MetaBox.php:280
+msgid "Goods to a business in another EU country with a valid VAT number: exempt intra-Community supply (Article 138)."
+msgstr ""
+
+#: src/Orders/MetaBox.php:282
+msgid "Services to a business in another EU country with a valid VAT number: reverse charge (Article 196)."
+msgstr ""
+
+#: src/Orders/MetaBox.php:284
+msgid "Consumer in another EU country, below the distance-selling threshold: VAT of the store country."
+msgstr ""
+
+#: src/Orders/MetaBox.php:286
+msgid "Consumer in another EU country: VAT of the destination country."
+msgstr ""
+
+#: src/Orders/MetaBox.php:288
+msgid "Service to a consumer: VAT of the store country."
+msgstr ""
+
+#: src/Orders/MetaBox.php:290
+msgid "The VAT number belongs to a different country than the billing address: VAT charged."
+msgstr ""
+
+#: src/Orders/MetaBox.php:292
+msgid "Collected in store: VAT of the store country."
+msgstr ""
+
+#: src/Orders/MetaBox.php:294
+msgid "The VAT number could not be checked: VAT charged until it is."
+msgstr ""
+
+#: src/Orders/MetaBox.php:296
+msgid "The VAT number could not be checked: exempt until it is."
+msgstr ""
+
+#: src/Orders/MetaBox.php:298
+msgid "The VAT number could not be checked: the order was refused."
+msgstr ""
+
+#: src/Orders/MetaBox.php:300
+msgid "The VAT number is not valid: VAT charged."
+msgstr ""
+
+#: src/Orders/MetaBox.php:302
+msgid "VAT-exempt because of the customer role, as set in the VAT Right settings. The legal basis is the merchant's responsibility."
+msgstr ""
+
+#: src/Orders/MetaBox.php:304
+msgid "Non-EU VAT number recorded: no EU VAT."
+msgstr ""
+
+#: src/Orders/MetaBox.php:325
+msgid "The VAT number was checked later and is valid. VAT was charged at checkout."
+msgstr ""
+
+#: src/Orders/MetaBox.php:326
+msgid "The VAT number was checked later and is valid: exempt."
+msgstr ""
+
+#: src/Orders/MetaBox.php:330
+msgid "The VAT number was checked later and is not valid: VAT charged."
+msgstr ""
+
+#: src/Orders/MetaBox.php:331
+msgid "The VAT number was checked later and is not valid, but no VAT was charged."
+msgstr ""
+
+#: src/Orders/MetaBox.php:339
 msgid "Validation pending: the VAT number is checked again in the background."
 msgstr ""
 
-#: src/Orders/MetaBox.php:263
+#: src/Orders/MetaBox.php:341
 msgid "The number was valid when checked later, but VAT was charged. The customer may be due a VAT refund."
 msgstr ""
 
-#: src/Orders/MetaBox.php:265
+#: src/Orders/MetaBox.php:343
 msgid "VAT was not charged, but the number turned out to be invalid. VAT may be due."
 msgstr ""
 
-#: src/Orders/MetaBox.php:267
+#: src/Orders/MetaBox.php:345
 msgid "The location evidence conflicted and the customer self-certified their country."
 msgstr ""
 
-#: src/Orders/MetaBox.php:269
+#: src/Orders/MetaBox.php:347
+msgid "The billing country is not a country the store knows, so the decision rests on the store country and VAT was charged."
+msgstr ""
+
+#: src/Orders/MetaBox.php:349
+msgid "The customer's postcode is in a part of the EU outside the VAT area, so no VAT was charged. Check that the postcode is right."
+msgstr ""
+
+#: src/Orders/MetaBox.php:351
+msgid "The location evidence conflicted and the customer did not confirm their country."
+msgstr ""
+
+#: src/Orders/MetaBox.php:353
 msgid "Only one piece of location evidence was available."
 msgstr ""
 
-#: src/Orders/MetaBox.php:271
+#: src/Orders/MetaBox.php:355
 msgid "The company name does not match the registry."
 msgstr ""
 
-#: src/Orders/MetaBox.php:273
+#: src/Orders/MetaBox.php:357
 msgid "The VAT number prefix does not match the billing country."
 msgstr ""
 
-#: src/Orders/MetaBox.php:275
+#: src/Orders/MetaBox.php:359
 msgid "Decided after the fact for an order placed before the plugin was active."
 msgstr ""
 
-#: src/Orders/MetaBox.php:277
+#: src/Orders/MetaBox.php:361
 msgid "No tax rate was set for the destination, the store rate was charged."
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:42
+#: src/Orders/OrdersColumn.php:47
+#: src/Privacy/Privacy.php:159
+#: src/Reports/ComplianceExport.php:104
+msgid "VAT"
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:80
+msgid "All VAT statuses"
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:81
+msgid "VAT pending validation"
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:82
+msgid "VAT flagged"
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:120
+#: src/Orders/OrdersColumn.php:151
+msgid "Reverse charge"
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:134
+msgid "No EU VAT"
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:136
+msgid "Exempt"
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:140
+#: src/Reports/OssReport.php:105
+msgid "VAT charged"
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:177
+msgid "Flagged"
+msgstr ""
+
+#: src/Orders/OrdersColumn.php:188
+msgid "Pending validation"
 msgstr ""
 
 #: src/Orders/RevalidatedEmail.php:22
@@ -667,89 +1252,90 @@ msgstr ""
 msgid "VAT number confirmed valid"
 msgstr ""
 
-#: src/Orders/Revalidation.php:114
+#: src/Orders/Revalidation.php:117
 msgid "The VAT number could not be checked after repeated attempts. Check it by hand from the EU VAT box."
 msgstr ""
 
-#: src/Orders/Revalidation.php:149
+#: src/Orders/Revalidation.php:152
 msgid "VAT number re-check: the registry is still unavailable."
 msgstr ""
 
-#: src/Orders/Revalidation.php:159
+#: src/Orders/Revalidation.php:162
 msgid "VAT number re-check: the registry confirms the number is valid."
 msgstr ""
 
-#: src/Orders/Revalidation.php:162
+#: src/Orders/Revalidation.php:165
 msgid "VAT was charged because the registry was unavailable. The number is valid, so the customer may be due a refund of the VAT."
 msgstr ""
 
-#: src/Orders/Revalidation.php:172
+#: src/Orders/Revalidation.php:175
 msgid "VAT number re-check: the registry reports the number as invalid. VAT stays charged."
 msgstr ""
 
-#: src/Orders/Revalidation.php:175
+#: src/Orders/Revalidation.php:178
 msgid "VAT was not charged on this order, but the registry reports the VAT number as invalid. VAT may be due."
 msgstr ""
 
-#: src/Plugin.php:85
+#: src/Plugin.php:99
 msgid "VAT Right requires WooCommerce to be active."
 msgstr ""
 
-#: src/Privacy/Privacy.php:44
-#: src/Privacy/Privacy.php:56
-#: src/Privacy/Privacy.php:75
-#: src/Privacy/Privacy.php:117
+#: src/Privacy/Privacy.php:45
+#: src/Privacy/Privacy.php:57
+#: src/Privacy/Privacy.php:78
+#: src/Privacy/Privacy.php:120
 msgid "EU VAT records"
 msgstr ""
 
-#: src/Privacy/Privacy.php:79
+#: src/Privacy/Privacy.php:82
 msgid "Saved VAT number"
 msgstr ""
 
-#: src/Privacy/Privacy.php:91
-#: src/Privacy/Privacy.php:136
-#: src/Reports/OssReport.php:97
-#: src/Reports/ReportsScreen.php:224
+#: src/Privacy/Privacy.php:94
+#: src/Privacy/Privacy.php:139
+#: src/Reports/ComplianceExport.php:88
+#: src/Reports/OssReport.php:105
+#: src/Reports/ReportsScreen.php:503
 msgid "Order"
 msgstr ""
 
-#: src/Privacy/Privacy.php:107
+#: src/Privacy/Privacy.php:110
+#: src/Reports/ComplianceExport.php:98
 msgid "Consultation number"
 msgstr ""
 
-#: src/Privacy/Privacy.php:111
+#: src/Privacy/Privacy.php:114
 msgid "Country of IP address"
 msgstr ""
 
-#: src/Privacy/Privacy.php:132
+#: src/Privacy/Privacy.php:135
 msgid "EU VAT ledger"
 msgstr ""
 
-#: src/Privacy/Privacy.php:140
-#: src/Reports/OssReport.php:108
+#: src/Privacy/Privacy.php:143
+#: src/Reports/OssReport.php:116
+#: src/Reports/ReportsScreen.php:340
 msgid "Period"
 msgstr ""
 
-#: src/Privacy/Privacy.php:144
+#: src/Privacy/Privacy.php:147
+#: src/Reports/ComplianceExport.php:99
 msgid "Scheme"
 msgstr ""
 
-#: src/Privacy/Privacy.php:152
+#: src/Privacy/Privacy.php:155
+#: src/Reports/ComplianceExport.php:103
 msgid "Net"
 msgstr ""
 
-#: src/Privacy/Privacy.php:156
-msgid "VAT"
-msgstr ""
-
 #. translators: 1: order number, 2: date
-#: src/Privacy/Privacy.php:209
+#: src/Privacy/Privacy.php:227
 #, php-format
 msgid "The VAT number and registry check for order %1$s are kept until %2$s because tax law requires VAT records to be kept."
 msgstr ""
 
 #. translators: %d: number of years
-#: src/Privacy/Privacy.php:237
+#: src/Privacy/Privacy.php:255
 #, php-format
 msgid ""
 "When a customer enters a VAT number at checkout, we check it with the official registry for its country: VIES (European Commission) for EU numbers, and HMRC (UK), the Swiss UID register or the Brønnøysund Register (Norway) for those countries. The registry receives the VAT number and, for VIES, our own VAT number as the requester. The registry returns whether the number is valid and, where it publishes them, the registered name and address.\n"
@@ -769,259 +1355,447 @@ msgstr ""
 msgid "Rates from %1$s, valid on %2$s. Nothing changes until you apply it."
 msgstr ""
 
-#: src/Rates/RatesScreen.php:52
-#: src/Reports/EcSalesList.php:67
-#: src/Reports/ReportsScreen.php:86
+#: src/Rates/RatesScreen.php:53
+#: src/Reports/EcSalesList.php:76
+#: src/Reports/ReportsScreen.php:104
 msgid "Country"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:53
+#: src/Rates/RatesScreen.php:54
 msgid "Tax class"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:54
+#: src/Rates/RatesScreen.php:55
 msgid "Current"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:55
-#: src/Rates/RatesScreen.php:163
+#: src/Rates/RatesScreen.php:56
+#: src/Rates/RatesScreen.php:169
 msgid "New"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:56
+#: src/Rates/RatesScreen.php:57
 msgid "Status"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:68
+#: src/Rates/RatesScreen.php:69
 msgid "Standard"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:79
+#: src/Rates/RatesScreen.php:81
 msgid "Also overwrite rates I edited (tick the rows first)"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:83
+#: src/Rates/RatesScreen.php:85
 msgid "Apply selected rates"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:84
+#: src/Rates/RatesScreen.php:86
 msgid "Fetch latest from EU TEDB"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:117
+#: src/Rates/RatesScreen.php:119
 msgid "No VAT rates were changed. Tick the rows you want to apply."
 msgstr ""
 
-#. translators: %d: number of tax rates written.
-#: src/Rates/RatesScreen.php:119
+#: src/Rates/RatesScreen.php:121
 #, php-format
 msgid "%d VAT rate applied."
 msgid_plural "%d VAT rates applied."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Rates/RatesScreen.php:124
+#: src/Rates/RatesScreen.php:126
 msgid "Fetched the latest rates from EU TEDB."
 msgstr ""
 
-#: src/Rates/RatesScreen.php:126
+#: src/Rates/RatesScreen.php:128
 msgid "EU TEDB could not be reached, so the rates below haven't changed."
 msgstr ""
 
 #. translators: %d: number of rate changes.
-#: src/Rates/RatesScreen.php:145
+#: src/Rates/RatesScreen.php:151
 #, php-format
 msgid "%d VAT rate change available."
 msgid_plural "%d VAT rate changes available."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Rates/RatesScreen.php:150
+#: src/Rates/RatesScreen.php:156
 msgid "Review"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:157
+#: src/Rates/RatesScreen.php:163
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: src/Rates/RatesScreen.php:164
+#: src/Rates/RatesScreen.php:170
 msgid "Rate changed"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:165
+#: src/Rates/RatesScreen.php:171
 msgid "Edited by you"
 msgstr ""
 
-#: src/Rates/RatesScreen.php:166
+#: src/Rates/RatesScreen.php:172
 msgid "Up to date"
 msgstr ""
 
-#: src/Reports/EcSalesList.php:68
-#: src/Reports/ReportsScreen.php:87
+#: src/Reports/ComplianceExport.php:89
+msgid "Sale date (UTC)"
+msgstr ""
+
+#: src/Reports/ComplianceExport.php:92
+msgid "IP country"
+msgstr ""
+
+#: src/Reports/ComplianceExport.php:93
+msgid "Self-certified country"
+msgstr ""
+
+#: src/Reports/ComplianceExport.php:96
+msgid "Registry result"
+msgstr ""
+
+#: src/Reports/ComplianceExport.php:102
+msgid "Currency"
+msgstr ""
+
+#: src/Reports/EcSalesList.php:77
+#: src/Reports/ReportsScreen.php:105
 msgid "Goods or services"
 msgstr ""
 
-#: src/Reports/EcSalesList.php:69
-#: src/Reports/ReportsScreen.php:88
+#: src/Reports/EcSalesList.php:78
+#: src/Reports/ReportsScreen.php:106
 msgid "Net amount (EUR)"
 msgstr ""
 
-#: src/Reports/OssReport.php:73
+#: src/Reports/IntrastatReport.php:112
+#: src/Reports/ReportsScreen.php:563
+msgid "Partner member state"
+msgstr ""
+
+#: src/Reports/IntrastatReport.php:113
+#: src/Reports/ReportsScreen.php:564
+msgid "CN8 commodity code"
+msgstr ""
+
+#: src/Reports/IntrastatReport.php:114
+#: src/Reports/ReportsScreen.php:565
+msgid "Nature of transaction"
+msgstr ""
+
+#: src/Reports/IntrastatReport.php:116
+#: src/Reports/ReportsScreen.php:567
+msgid "Partner VAT number"
+msgstr ""
+
+#: src/Reports/IntrastatReport.php:118
+#: src/Reports/ReportsScreen.php:569
+msgid "Invoice value (EUR)"
+msgstr ""
+
+#: src/Reports/OssReport.php:81
 msgid "Member state of consumption"
 msgstr ""
 
-#: src/Reports/OssReport.php:74
-#: src/Reports/OssReport.php:89
-#: src/Reports/ReportsScreen.php:179
+#: src/Reports/OssReport.php:82
+#: src/Reports/OssReport.php:97
+#: src/Reports/ReportsScreen.php:455
 msgid "VAT rate %"
 msgstr ""
 
-#: src/Reports/OssReport.php:75
-#: src/Reports/OssReport.php:89
+#: src/Reports/OssReport.php:83
 #: src/Reports/OssReport.php:97
-#: src/Reports/ReportsScreen.php:180
-#: src/Reports/ReportsScreen.php:227
+#: src/Reports/OssReport.php:105
+#: src/Reports/ReportsScreen.php:456
+#: src/Reports/ReportsScreen.php:506
 msgid "Supply type"
 msgstr ""
 
 #. translators: %s: currency code.
-#: src/Reports/OssReport.php:77
-#: src/Reports/ReportsScreen.php:181
-#: src/Reports/ReportsScreen.php:228
+#: src/Reports/OssReport.php:85
+#: src/Reports/ReportsScreen.php:457
+#: src/Reports/ReportsScreen.php:507
 #, php-format
 msgid "Taxable amount (%s)"
 msgstr ""
 
 #. translators: %s: currency code.
-#: src/Reports/OssReport.php:79
-#: src/Reports/ReportsScreen.php:182
+#: src/Reports/OssReport.php:87
+#: src/Reports/ReportsScreen.php:458
 #, php-format
 msgid "VAT amount (%s)"
 msgstr ""
 
-#: src/Reports/OssReport.php:89
+#: src/Reports/OssReport.php:97
 msgid "Corrections to earlier periods"
 msgstr ""
 
-#: src/Reports/OssReport.php:89
 #: src/Reports/OssReport.php:97
+#: src/Reports/OssReport.php:105
 msgid "Taxable amount"
 msgstr ""
 
-#: src/Reports/OssReport.php:89
+#: src/Reports/OssReport.php:97
 msgid "VAT amount"
 msgstr ""
 
-#: src/Reports/OssReport.php:89
+#: src/Reports/OssReport.php:97
 msgid "Period corrected"
 msgstr ""
 
-#: src/Reports/OssReport.php:97
-#: src/Reports/ReportsScreen.php:226
+#: src/Reports/OssReport.php:105
+#: src/Reports/ReportsScreen.php:505
 msgid "Rate charged %"
 msgstr ""
 
-#: src/Reports/OssReport.php:97
-msgid "VAT charged"
-msgstr ""
-
 #. translators: %s: conversion rule.
-#: src/Reports/OssReport.php:107
+#: src/Reports/OssReport.php:115
 #, php-format
 msgid "Exchange rates used: %s"
 msgstr ""
 
-#: src/Reports/OssReport.php:109
+#: src/Reports/OssReport.php:117
 msgid "Rate date"
 msgstr ""
 
-#: src/Reports/OssReport.php:110
+#: src/Reports/OssReport.php:118
 msgid "Units per EUR"
 msgstr ""
 
-#: src/Reports/OssReport.php:121
+#: src/Reports/OssReport.php:123
+#: src/Reports/ReportsScreen.php:491
+msgid "Provisional"
+msgstr ""
+
+#: src/Reports/OssReport.php:133
 msgid "Charged at your own rate, needs correction (not included above)"
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:31
-#: src/Reports/ReportsScreen.php:32
-#: src/Reports/ReportsScreen.php:47
+#: src/Reports/OssReport.php:152
+#: src/Reports/ReportsScreen.php:438
+msgid "Not available"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:43
+#: src/Reports/ReportsScreen.php:44
+#: src/Reports/ReportsScreen.php:62
 msgid "EU VAT reports"
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:60
-msgid "Show"
+#. translators: 1: first day, 2: last day, both as Y-m-d.
+#: src/Reports/ReportsScreen.php:69
+#, php-format
+msgid "Sales made from %1$s to %2$s."
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:63
+#: src/Reports/ReportsScreen.php:77
 msgid "OSS return"
 msgstr ""
 
 #. translators: %s: conversion rule.
-#: src/Reports/ReportsScreen.php:64
+#: src/Reports/ReportsScreen.php:78
 #, php-format
 msgid "Non-euro orders are converted at the %s."
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:66
+#: src/Reports/ReportsScreen.php:82
 msgid "Download OSS CSV"
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:68
+#: src/Reports/ReportsScreen.php:85
 msgid "EC Sales List"
 msgstr ""
 
 #. translators: %s: order numbers.
-#: src/Reports/ReportsScreen.php:75
+#: src/Reports/ReportsScreen.php:92
 #, php-format
 msgid "No ECB rate was available for these orders, so the list is not shown: %s"
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:101
+#: src/Reports/ReportsScreen.php:119
 msgid "No intra-EU B2B sales in this period."
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:105
+#. translators: 1: rows shown, 2: rows in the list.
+#: src/Reports/ReportsScreen.php:130
+#, php-format
+msgid "Showing the first %1$s of %2$s rows. The CSV holds them all."
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:138
 msgid "Download EC Sales List CSV"
 msgstr ""
 
+#: src/Reports/ReportsScreen.php:141
+msgid "INTRASTAT dispatches"
+msgstr ""
+
+#. translators: %s: month and year.
+#: src/Reports/ReportsScreen.php:142
+#, php-format
+msgid "Physical goods dispatched to other member states in %s."
+msgstr ""
+
 #. translators: %s: order numbers.
-#: src/Reports/ReportsScreen.php:126
+#: src/Reports/ReportsScreen.php:150
+#, php-format
+msgid "No ECB rate was available for these orders, so the INTRASTAT report is not shown: %s"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:158
+msgid "Download INTRASTAT CSV"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:161
+msgid "Order evidence"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:162
+msgid "One row per order with the countries, VAT number, registry result and consultation number its VAT treatment rests on."
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:163
+msgid "Download order evidence CSV"
+msgstr ""
+
+#. translators: %s: currency codes.
+#: src/Reports/ReportsScreen.php:177
+#, php-format
+msgid "The OSS return cannot be exported: no ECB rate is available for %s."
+msgstr ""
+
+#. translators: %s: order numbers.
+#: src/Reports/ReportsScreen.php:196
 #, php-format
 msgid "The EC Sales List cannot be exported: no ECB rate was available for orders %s."
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:154
+#. translators: %s: order numbers.
+#: src/Reports/ReportsScreen.php:222
+#, php-format
+msgid "The INTRASTAT report cannot be exported: no ECB rate was available for orders %s."
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:233
+msgid "INTRASTAT covers physical goods only, never digital goods or services. Whether you have to file, the thresholds, the deadlines and the file format are set by your member state, and they differ between member states, so this CSV holds the data to file, not the filing itself. Since 2022 a dispatch declaration also carries the partner's VAT number and the country of origin."
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:286
 msgid "You do not have permission to export these reports."
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:178
-#: src/Reports/ReportsScreen.php:225
+#: src/Reports/ReportsScreen.php:333
+#: src/Reports/ReportsScreen.php:355
+msgid "Quarter"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:334
+#: src/Reports/ReportsScreen.php:364
+msgid "Month"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:335
+msgid "Custom range"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:347
+msgid "Year"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:362
+msgid "INTRASTAT month"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:372
+msgid "From"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:374
+msgid "To"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:377
+msgid "Show"
+msgstr ""
+
+#. translators: %s: currency codes.
+#: src/Reports/ReportsScreen.php:408
+#, php-format
+msgid "No ECB rate is available for %s, so the figures that need it are not shown and the OSS CSV cannot be downloaded. Reload this page later."
+msgstr ""
+
+#. translators: %s: last day of the period, as Y-m-d.
+#: src/Reports/ReportsScreen.php:423
+#, php-format
+msgid "The ECB rate for %s is not available yet, so figures marked provisional use the latest published rate. Check them again once it is out, before you file."
+msgstr ""
+
+#. translators: %s: amount.
+#: src/Reports/ReportsScreen.php:442
+#, php-format
+msgid "%s (provisional)"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:454
+#: src/Reports/ReportsScreen.php:504
 msgid "Member state"
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:196
+#: src/Reports/ReportsScreen.php:472
 msgid "No OSS sales in this period."
 msgstr ""
 
 #. translators: 1: currency, 2: rate, 3: date, 4: period.
-#: src/Reports/ReportsScreen.php:207
+#: src/Reports/ReportsScreen.php:484
 #, php-format
 msgid "%1$s: %2$s per EUR on %3$s (%4$s)."
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:220
+#: src/Reports/ReportsScreen.php:498
 msgid "Your tax tables had no rate for these destinations, so checkout charged your own country's rate. That VAT is not the destination VAT these sales owe, so they are left out of the figures above. Decide with your adviser how to declare each one, then add the missing rates."
 msgstr ""
 
 #. translators: %s: currency code.
-#: src/Reports/ReportsScreen.php:229
+#: src/Reports/ReportsScreen.php:508
 #, php-format
 msgid "VAT charged (%s)"
 msgstr ""
 
-#: src/Reports/ReportsScreen.php:254
+#: src/Reports/ReportsScreen.php:534
 msgid "Refunds booked in this period against earlier periods are listed in the CSV so those returns can be amended."
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:546
+msgid "These products are missing data an INTRASTAT declaration needs:"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:583
+msgid "No dispatches to other member states in this month."
+msgstr ""
+
+#. translators: %s: how many more items there are.
+#: src/Reports/ReportsScreen.php:611
+#, php-format
+msgid "and %s more"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:627
+msgid "CN8 code"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:628
+msgid "country of origin"
+msgstr ""
+
+#: src/Reports/ReportsScreen.php:629
+msgid "net mass"
+msgstr ""
+
+#: src/Reports/RestController.php:142
+msgid "Give a report period: from and to dates, or year with month, or year with quarter."
 msgstr ""
 
 #. translators: 1: order number, 2: VAT number
@@ -1038,8 +1812,26 @@ msgstr ""
 msgid "VAT was charged on order %1$s because the VAT registry was unavailable when it was placed. The registry now confirms the VAT number %2$s is valid, so the customer may be due a refund of the VAT."
 msgstr ""
 
+#. translators: 1: year, 2: sales in EUR, 3: threshold in EUR
+#: templates/emails/plain/vatright-threshold.php:27
+#: templates/emails/vatright-threshold.php:29
+#, php-format
+msgid "Your cross-border EU consumer sales for %1$s are EUR %2$s, over the EUR %3$s distance-selling threshold. VAT Right now charges the customer's country VAT on these sales."
+msgstr ""
+
+#. translators: 1: year, 2: sales in EUR, 3: threshold in EUR, 4: percent of the threshold
+#: templates/emails/plain/vatright-threshold.php:30
+#: templates/emails/vatright-threshold.php:32
+#, php-format
+msgid "Your cross-border EU consumer sales for %1$s are EUR %2$s, %4$s%% of the EUR %3$s distance-selling threshold. Once they pass it, VAT Right charges the customer's country VAT and you need to declare that VAT, usually through the One Stop Shop."
+msgstr ""
+
 #: templates/emails/vatright-revalidated.php:41
 msgid "Open the order"
+msgstr ""
+
+#: templates/emails/vatright-threshold.php:39
+msgid "Open the VAT reports"
 msgstr ""
 
 #: vatright.php:27

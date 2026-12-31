@@ -110,7 +110,14 @@ class RateMappingEditor {
 	private function render_countries( RateSet $set, int $index, array $current, bool $hidden ): void {
 		$countries = WC()->countries->get_countries();
 		?>
-		<table class="widefat striped vatright-countries" <?php echo $hidden ? 'hidden' : ''; ?>>
+		<details class="vatright-countries" <?php echo $hidden ? 'hidden' : ''; ?>>
+			<summary>
+				<?php
+				/* translators: %s: number of countries with a rate picked. */
+				echo esc_html( sprintf( __( 'Rates by country (%s picked)', 'vatright' ), number_format_i18n( count( array_filter( $current, 'is_numeric' ) ) ) ) );
+				?>
+			</summary>
+		<table class="widefat striped">
 			<tbody>
 				<?php foreach ( $set->country_codes() as $country ) : ?>
 					<?php $options = $this->rate_options( $set, $country ); ?>
@@ -132,6 +139,7 @@ class RateMappingEditor {
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+		</details>
 		<?php
 	}
 

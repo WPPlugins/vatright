@@ -19,6 +19,7 @@
 		const table = event.target.parentElement.querySelector( '.vatright-countries' );
 		if ( table ) {
 			table.hidden = event.target.value !== 'reduced';
+			table.open = ! table.hidden;
 		}
 	} );
 }() );

@@ -1,11 +1,11 @@
 === VAT Right – EU VAT & OSS for WooCommerce ===
-Contributors: rebelcode, jeangalea
+Contributors: jeangalea
 Tags: vat, woocommerce, eu vat, oss, reverse charge
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.9
+Stable tag: 0.1.10
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -125,6 +125,15 @@ VAT Right is a tool, not tax advice. You, the store owner, are responsible for y
 5. The EU VAT reports: OSS return and EC Sales List.
 
 == Changelog ==
+
+= 0.1.10 =
+* Fix: the EU VAT reports screen stays available before the ECB publishes the rate for the period end. It converts at the latest published rate and marks those figures as provisional.
+* Fix: the setup check leaves postcode-only tax rates, such as Northern Ireland, out of its country checks, and words its warning correctly for several countries.
+* Fix: report amounts use your site's number format, long report tables and notices are shortened on screen, order numbers in notices link to the order, and the INTRASTAT month is labelled.
+* Fix: the order EU VAT box and orders list show readable, translatable labels and fit a phone screen.
+* Fix: order totals on the order received and account pages fit a phone screen.
+* Fix: VAT number errors on account pages use wording for that page.
+* Fix: settings screen spacing, long role names wrap, and per-country rates for each tax class are collapsible.
 
 = 0.1.9 =
 * Fix: an order's VAT ledger keeps the tax rates and the shipping treatment it was first booked with, so changing a tax rate or the "Registered for VAT in" setting later doesn't change how earlier orders appear in the OSS return and EC Sales List.

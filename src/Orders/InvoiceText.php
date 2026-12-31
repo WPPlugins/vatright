@@ -2,6 +2,7 @@
 
 namespace Vatright\Orders;
 
+use Vatright\Checkout\VatField;
 use Vatright\Domain\ValidationResult;
 use Vatright\Settings;
 use WC_Order;
@@ -15,6 +16,15 @@ class InvoiceText {
 
 	public function register(): void {
 		add_filter( 'woocommerce_get_order_item_totals', array( $this, 'add_rows' ), 10, 2 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_style' ) );
+	}
+
+	public function enqueue_style(): void {
+		if ( ! function_exists( 'is_wc_endpoint_url' ) || ! ( is_wc_endpoint_url( 'order-received' ) || is_wc_endpoint_url( 'view-order' ) || is_wc_endpoint_url( 'order-pay' ) ) ) {
+			return;
+		}
+		$style = VatField::asset( 'assets/checkout-block/style.css' );
+		wp_enqueue_style( 'vatright-checkout', $style['url'], array(), $style['version'] );
 	}
 
 	/**

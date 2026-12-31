@@ -15,7 +15,7 @@ class OssReport {
 	/** @var Fx */
 	private $fx;
 
-	/** @var array<string,array{currency:string,period:string,rate_date:string,rate:float}> */
+	/** @var array<string,array{currency:string,period:string,rate_date:string|null,rate:float|null,provisional?:true}> */
 	private $rates = array();
 
 	public function __construct( Fx $fx ) {
@@ -33,8 +33,11 @@ class OssReport {
 	 * amounts are not the destination VAT the return declares. They are listed
 	 * per order in `needs_correction` so the merchant can settle them.
 	 *
+	 * Until the ECB publishes the rate of the period end, the latest one is
+	 * used and the figures and their rate carry `provisional`. A currency with
+	 * no rate at all has a null rate, and the figures that need it are null.
+	 *
 	 * @return array{kind:string,year:int,quarter:int|null,period:string,from:string,to:string,currency:string,rate_rule:string,rows:array<int,array<string,mixed>>,corrections:array<int,array<string,mixed>>,needs_correction:array<int,array<string,mixed>>,rates:array<int,array<string,mixed>>}
-	 * @throws RuntimeException When a currency has no ECB rate on or after the period end.
 	 */
 	public function build_for( ReportPeriod $report_period, string $currency = 'EUR' ): array {
 		$this->forget_rates();
@@ -63,7 +66,6 @@ class OssReport {
 
 	/**
 	 * @return array{kind:string,year:int,quarter:int|null,period:string,from:string,to:string,currency:string,rate_rule:string,rows:array<int,array<string,mixed>>,corrections:array<int,array<string,mixed>>,needs_correction:array<int,array<string,mixed>>,rates:array<int,array<string,mixed>>}
-	 * @throws RuntimeException When a currency has no ECB rate on or after the period end.
 	 */
 	public function build( int $year, int $quarter, string $currency = 'EUR' ): array {
 		return $this->build_for( ReportPeriod::quarter( $year, $quarter ), $currency );
@@ -116,7 +118,11 @@ class OssReport {
 				__( 'Units per EUR', 'vatright' ),
 			);
 			foreach ( $report['rates'] as $rate ) {
-				$lines[] = array( $rate['currency'], $rate['period'], $rate['rate_date'], $rate['rate'] );
+				$line = array( $rate['currency'], $rate['period'], $rate['rate_date'], $rate['rate'] );
+				if ( ! empty( $rate['provisional'] ) ) {
+					$line[] = __( 'Provisional', 'vatright' );
+				}
+				$lines[] = $line;
 			}
 		}
 
@@ -127,7 +133,24 @@ class OssReport {
 		return __( 'Charged at your own rate, needs correction (not included above)', 'vatright' );
 	}
 
-	private static function money( float $amount ): string {
+	/**
+	 * @param array<int,array<string,mixed>> $rates The `rates` of a report.
+	 * @return string[] Currencies with no ECB rate, so the report is incomplete.
+	 */
+	public static function missing_currencies( array $rates ): array {
+		$missing = array();
+		foreach ( $rates as $rate ) {
+			if ( null === $rate['rate'] ) {
+				$missing[ $rate['currency'] ] = $rate['currency'];
+			}
+		}
+		return array_values( $missing );
+	}
+
+	private static function money( ?float $amount ): string {
+		if ( null === $amount ) {
+			return __( 'Not available', 'vatright' );
+		}
 		return number_format( $amount, 2, '.', '' );
 	}
 
@@ -239,14 +262,20 @@ class OssReport {
 		$rows = array();
 		foreach ( $groups as $group ) {
 			$source = (string) $group['currency'];
-			$rows[] = array(
+			$net    = $this->amount( (float) $group['net'], $source, $currency, $period, $end );
+			$vat    = $this->amount( (float) $group['vat'], $source, $currency, $period, $end );
+			$row    = array(
 				'order_id'     => (int) $group['order_id'],
 				'member_state' => $group['member_state'],
 				'rate_percent' => (float) $group['rate_percent'],
 				'supply_type'  => $group['supply_type'],
-				'taxable'      => round( $this->amount( (float) $group['net'], $source, $currency, $period, $end ), 2 ),
-				'vat'          => round( $this->amount( (float) $group['vat'], $source, $currency, $period, $end ), 2 ),
+				'taxable'      => null === $net ? null : round( $net, 2 ),
+				'vat'          => null === $vat ? null : round( $vat, 2 ),
 			);
+			if ( $this->is_provisional( $source, $currency, $period ) ) {
+				$row['provisional'] = true;
+			}
+			$rows[] = $row;
 		}
 		return $rows;
 	}
@@ -273,44 +302,66 @@ class OssReport {
 					'vat'          => 0.0,
 				);
 			}
-			$merged[ $key ]['taxable'] += $this->amount( (float) $group['net'], $source, $currency, $period, $end );
-			$merged[ $key ]['vat']     += $this->amount( (float) $group['vat'], $source, $currency, $period, $end );
+			$net = $this->amount( (float) $group['net'], $source, $currency, $period, $end );
+			$vat = $this->amount( (float) $group['vat'], $source, $currency, $period, $end );
+			if ( null === $net || null === $vat ) {
+				$merged[ $key ]['taxable'] = null;
+				$merged[ $key ]['vat']     = null;
+			} elseif ( null !== $merged[ $key ]['taxable'] ) {
+				$merged[ $key ]['taxable'] += $net;
+				$merged[ $key ]['vat']     += $vat;
+			}
+			if ( $this->is_provisional( $source, $currency, $period ) ) {
+				$merged[ $key ]['provisional'] = true;
+			}
 		}
 
 		ksort( $merged );
 		foreach ( $merged as &$row ) {
-			$row['taxable'] = round( $row['taxable'], 2 );
-			$row['vat']     = round( $row['vat'], 2 );
+			if ( null !== $row['taxable'] ) {
+				$row['taxable'] = round( $row['taxable'], 2 );
+				$row['vat']     = round( $row['vat'], 2 );
+			}
 		}
 		unset( $row );
 		return array_values( $merged );
 	}
 
-	private function amount( float $amount, string $source, string $currency, string $period, string $end ): float {
+	private function amount( float $amount, string $source, string $currency, string $period, string $end ): ?float {
 		if ( $source === $currency ) {
 			return $amount;
 		}
-		$eur = $amount / $this->rate( $source, $period, $end );
-		return 'EUR' === $currency ? $eur : $eur * $this->rate( $currency, $period, $end );
+		$from = 'EUR' === $source ? 1.0 : $this->rate( $source, $period, $end );
+		$to   = 'EUR' === $currency ? 1.0 : $this->rate( $currency, $period, $end );
+		return null === $from || null === $to ? null : $amount / $from * $to;
+	}
+
+	private function is_provisional( string $source, string $currency, string $period ): bool {
+		if ( $source === $currency ) {
+			return false;
+		}
+		return ! empty( $this->rates[ $source . '|' . $period ]['provisional'] ) || ! empty( $this->rates[ $currency . '|' . $period ]['provisional'] );
 	}
 
 	private function forget_rates(): void {
 		$this->rates = array();
 	}
 
-	private function rate( string $currency, string $period, string $end ): float {
+	private function rate( string $currency, string $period, string $end ): ?float {
 		$key = $currency . '|' . $period;
 		if ( ! isset( $this->rates[ $key ] ) ) {
-			$rate = $this->fx->rate_on_or_after( $currency, $end );
-			if ( null === $rate ) {
-				throw new RuntimeException( sprintf( 'No ECB rate for %s on or after %s.', esc_html( $currency ), esc_html( $end ) ) );
-			}
+			$rate  = $this->fx->rate_on_or_after( $currency, $end );
+			$quote = null === $rate ? $this->fx->quote_on_or_before( $currency, min( $end, gmdate( 'Y-m-d' ) ) ) : null;
+
 			$this->rates[ $key ] = array(
 				'currency'  => $currency,
 				'period'    => $period,
-				'rate_date' => $end,
-				'rate'      => $rate,
+				'rate_date' => null === $rate ? ( $quote['date'] ?? null ) : $end,
+				'rate'      => $rate ?? $quote['rate'] ?? null,
 			);
+			if ( null !== $quote ) {
+				$this->rates[ $key ]['provisional'] = true;
+			}
 		}
 		return $this->rates[ $key ]['rate'];
 	}

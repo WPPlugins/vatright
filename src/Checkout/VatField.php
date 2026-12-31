@@ -206,10 +206,15 @@ class VatField {
 		}
 		$number = VatNumber::parse( $raw, self::billing_country() );
 		if ( null === $number || ! FormatCheck::is_plausible( $number ) ) {
-			return new WP_Error( 'vatright_format', __( 'This does not look like a VAT number. Check it, or leave the field empty to pay with VAT.', 'vatright' ) );
+			return new WP_Error(
+				'vatright_format',
+				is_account_page()
+					? __( 'This does not look like a VAT number. Check it, or leave the field empty.', 'vatright' )
+					: __( 'This does not look like a VAT number. Check it, or leave the field empty to pay with VAT.', 'vatright' )
+			);
 		}
 		if ( ValidationResult::INVALID === $this->validator->validate( $number, false )->status() ) {
-			return new WP_Error( 'vatright_invalid', CheckoutDecider::message( 'invalid_vat_number' ) );
+			return new WP_Error( 'vatright_invalid', is_account_page() ? __( 'This VAT number is not valid. Correct it, or leave the field empty.', 'vatright' ) : CheckoutDecider::message( 'invalid_vat_number' ) );
 		}
 		return true;
 	}

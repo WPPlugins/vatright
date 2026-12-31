@@ -3,7 +3,6 @@
 namespace Vatright\Reports;
 
 use Vatright\Ledger\LedgerWriter;
-use RuntimeException;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -155,11 +154,16 @@ class RestController {
 		if ( $period instanceof WP_Error ) {
 			return $period;
 		}
-		try {
-			return rest_ensure_response( $this->oss->build_for( $period, (string) $request['currency'] ) );
-		} catch ( RuntimeException $e ) {
-			return new WP_Error( 'vatright_rate_unavailable', $e->getMessage(), array( 'status' => 502 ) );
+		$report  = $this->oss->build_for( $period, (string) $request['currency'] );
+		$missing = OssReport::missing_currencies( $report['rates'] );
+		if ( array() !== $missing ) {
+			return new WP_Error(
+				'vatright_rate_unavailable',
+				sprintf( 'No ECB rate is available for %s.', implode( ', ', $missing ) ),
+				array( 'status' => 502 )
+			);
 		}
+		return rest_ensure_response( $report );
 	}
 
 	/**

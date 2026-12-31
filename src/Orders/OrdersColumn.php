@@ -174,7 +174,7 @@ class OrdersColumn {
 		echo '<span class="description">' . esc_html( self::treatment( (string) $record['rule'], (string) $record['scheme'] ) ) . '</span>';
 		if ( array() !== $flags && ! in_array( 'validation_pending', $flags, true ) ) {
 			$titles = implode( ' ', array_map( array( MetaBox::class, 'flag_text' ), $flags ) );
-			echo ' <abbr class="vatright-vat-flagged" title="' . esc_attr( $titles ) . '">' . esc_html__( 'Flagged', 'vatright' ) . '</abbr>';
+			echo ' <a class="vatright-vat-flagged no-link" href="' . esc_url( $order->get_edit_order_url() . '#vatright-decision' ) . '" title="' . esc_attr( $titles ) . '">' . esc_html__( 'Flagged', 'vatright' ) . '</a>';
 		}
 		echo '</div>';
 	}

@@ -32,6 +32,13 @@ class Fx {
 	}
 
 	/**
+	 * @return array{date:string,rate:float}|null The latest rate up to a date, with the day it was published.
+	 */
+	public function quote_on_or_before( string $currency, string $ymd ): ?array {
+		return $this->quote( strtoupper( $currency ), $ymd, -1 );
+	}
+
+	/**
 	 * @return array<string,float> date => rate
 	 */
 	public static function parse_csv( string $csv ): array {
@@ -59,6 +66,14 @@ class Fx {
 		if ( 'EUR' === $currency ) {
 			return 1.0;
 		}
+		$quote = $this->quote( $currency, $ymd, $step );
+		return null === $quote ? null : $quote['rate'];
+	}
+
+	/**
+	 * @return array{date:string,rate:float}|null
+	 */
+	private function quote( string $currency, string $ymd, int $step ): ?array {
 		$days    = $this->window( $ymd, $step );
 		$rows    = $this->cached( $currency, $days );
 		$fetched = false;
@@ -69,7 +84,10 @@ class Fx {
 				$fetched = true;
 			}
 			if ( isset( $rows[ $day ] ) ) {
-				return (float) $rows[ $day ];
+				return array(
+					'date' => $day,
+					'rate' => (float) $rows[ $day ],
+				);
 			}
 		}
 		return null;

@@ -3,8 +3,43 @@
  * on its settings screens and pads #mainform instead. The rates table renders
  * after that form, so it carries the same padding and the footer's room itself.
  */
+.vatright-import,
 .vatright-rates {
-	padding-block: 0 65px;
 	padding-inline: 30px;
 	background: oklch(0.955 0.001 286);
+}
+
+.vatright-import {
+	padding-block: 1px 1em;
+}
+
+.vatright-rates {
+	padding-block: 0 65px;
+}
+
+select[name^="vatright_settings"] + .select2-container {
+	min-width: 0 !important;
+	max-width: 100%;
+}
+
+select[name^="vatright_settings"] + .select2-container .select2-selection__choice {
+	max-width: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+select[name^="vatright_settings"].select2-hidden-accessible {
+	min-width: 0 !important;
+}
+
+.vatright-countries summary {
+	padding-block: 0.5em;
+	cursor: pointer;
+}
+
+@media (max-width: 782px) {
+	.vatright-import,
+	.vatright-rates {
+		padding-inline: 12px;
+	}
 }

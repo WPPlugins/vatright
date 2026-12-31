@@ -2,7 +2,10 @@
 
 namespace Vatright\Orders;
 
+use DateTimeZone;
+use Vatright\Domain\Line;
 use Vatright\Domain\Rule;
+use Vatright\Domain\Scheme;
 use Vatright\Domain\ValidationResult;
 use Vatright\Migration\LegacyData;
 use WP_Post;
@@ -130,41 +133,45 @@ class MetaBox {
 			__( 'VAT number as typed', 'vatright' )    => (string) ( $record['vat_number']['raw'] ?? '' ),
 			__( 'VAT number', 'vatright' )             => (string) ( $record['vat_number']['canonical'] ?? '' ),
 			__( 'Store VAT number', 'vatright' )       => InvoiceText::store_vat_number( $order ),
-			__( 'Registry answer', 'vatright' )        => (string) ( $validation['status'] ?? '' ),
-			__( 'Registry', 'vatright' )               => (string) ( $validation['registry'] ?? '' ),
+			__( 'Registry answer', 'vatright' )        => self::status_label( (string) ( $validation['status'] ?? '' ) ),
+			__( 'Registry', 'vatright' )               => self::registry_label( (string) ( $validation['registry'] ?? '' ) ),
 			__( 'Registered name', 'vatright' )        => (string) ( $validation['name'] ?? '' ),
 			__( 'Registered address', 'vatright' )     => (string) ( $validation['address'] ?? '' ),
 			__( 'Consultation reference', 'vatright' ) => (string) ( $validation['consultation'] ?? '' ),
-			__( 'Checked at', 'vatright' )             => (string) ( $validation['checked_at'] ?? '' ),
+			__( 'Checked at', 'vatright' )             => self::when( (string) ( $validation['checked_at'] ?? '' ), ' UTC' ),
 			__( 'Location evidence', 'vatright' )      => implode(
 				', ',
 				array_filter(
 					array(
-						'' !== (string) ( $evidence['billing'] ?? '' ) ? 'billing ' . $evidence['billing'] : '',
-						'' !== (string) ( $evidence['shipping'] ?? '' ) ? 'shipping ' . $evidence['shipping'] : '',
-						'' !== (string) ( $evidence['ip'] ?? '' ) ? 'IP ' . $evidence['ip'] : '',
-						'' !== (string) ( $evidence['self_certified'] ?? '' ) ? 'self-certified ' . $evidence['self_certified'] : '',
+						/* translators: %s: country code. */
+						'' !== (string) ( $evidence['billing'] ?? '' ) ? sprintf( __( 'billing %s', 'vatright' ), $evidence['billing'] ) : '',
+						/* translators: %s: country code. */
+						'' !== (string) ( $evidence['shipping'] ?? '' ) ? sprintf( __( 'shipping %s', 'vatright' ), $evidence['shipping'] ) : '',
+						/* translators: %s: country code. */
+						'' !== (string) ( $evidence['ip'] ?? '' ) ? sprintf( __( 'IP %s', 'vatright' ), $evidence['ip'] ) : '',
+						/* translators: %s: country code. */
+						'' !== (string) ( $evidence['self_certified'] ?? '' ) ? sprintf( __( 'self-certified %s', 'vatright' ), $evidence['self_certified'] ) : '',
 					)
 				)
 			),
-			__( 'Decided at', 'vatright' )             => (string) $record['at'],
+			__( 'Decided at', 'vatright' )             => self::when( (string) $record['at'], ' UTC' ),
 		);
 
-		echo '<table class="widefat striped"><tbody>';
+		echo '<table class="widefat striped" style="table-layout:fixed"><tbody>';
 		foreach ( $rows as $label => $value ) {
 			if ( '' !== trim( (string) $value ) ) {
-				echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . nl2br( esc_html( (string) $value ) ) . '</td></tr>';
+				echo '<tr><th scope="row" style="width:38%">' . esc_html( $label ) . '</th><td>' . nl2br( esc_html( (string) $value ) ) . '</td></tr>';
 			}
 		}
 		foreach ( (array) $record['lines'] as $line ) {
-			echo '<tr><th scope="row">' . esc_html__( 'Line', 'vatright' ) . '</th><td>' . esc_html(
+			echo '<tr><th scope="row" style="width:38%">' . esc_html__( 'Line', 'vatright' ) . '</th><td>' . esc_html(
 				sprintf(
 					/* translators: 1: supply type, 2: place of supply country, 3: country whose VAT rate applies, 4: scheme */
 					__( '%1$s, supplied in %2$s, VAT of %3$s, %4$s', 'vatright' ),
-					$line['supply_type'],
+					self::supply_label( (string) $line['supply_type'] ),
 					$line['place_of_supply'],
 					$line['tax_country'],
-					$line['scheme']
+					self::scheme_label( (string) $line['scheme'] )
 				)
 			) . '</td></tr>';
 		}
@@ -179,16 +186,82 @@ class MetaBox {
 			return;
 		}
 		echo '<h4>' . esc_html__( 'Decision log', 'vatright' ) . '</h4>';
-		echo '<table class="widefat striped"><thead><tr>';
+		echo '<div style="overflow-x:auto"><table class="widefat striped" style="min-width:36em"><thead><tr>';
 		foreach ( array( __( 'When (UTC)', 'vatright' ), __( 'Trigger', 'vatright' ), __( 'User', 'vatright' ), __( 'Rule', 'vatright' ), __( 'Flags', 'vatright' ) ) as $heading ) {
 			echo '<th>' . esc_html( $heading ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $log as $entry ) {
 			$user = ! empty( $entry['actor_user_id'] ) ? get_userdata( (int) $entry['actor_user_id'] ) : false;
-			echo '<tr><td>' . esc_html( (string) ( $entry['at'] ?? '' ) ) . '</td><td>' . esc_html( (string) ( $entry['trigger'] ?? '' ) ) . '</td><td>' . esc_html( $user ? $user->display_name : '' ) . '</td><td>' . esc_html( self::rule_text( (string) ( $entry['rule'] ?? '' ) ) ) . '</td><td>' . esc_html( implode( ', ', (array) ( $entry['flags'] ?? array() ) ) ) . '</td></tr>';
+			echo '<tr><td>' . esc_html( self::when( (string) ( $entry['at'] ?? '' ) ) ) . '</td><td>' . esc_html( self::trigger_label( (string) ( $entry['trigger'] ?? '' ) ) ) . '</td><td>' . esc_html( $user ? $user->display_name : '' ) . '</td><td>' . esc_html( self::rule_text( (string) ( $entry['rule'] ?? '' ) ) ) . '</td><td>' . esc_html( implode( ' ', array_map( array( self::class, 'flag_text' ), (array) ( $entry['flags'] ?? array() ) ) ) ) . '</td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
+	}
+
+	private static function when( string $iso, string $suffix = '' ): string {
+		$time = strtotime( $iso );
+		if ( false === $time ) {
+			return $iso;
+		}
+		return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $time, new DateTimeZone( 'UTC' ) ) . $suffix;
+	}
+
+	private static function status_label( string $status ): string {
+		$labels = array(
+			ValidationResult::VALID          => __( 'Valid', 'vatright' ),
+			ValidationResult::INVALID        => __( 'Invalid', 'vatright' ),
+			ValidationResult::UNAVAILABLE    => __( 'Registry unavailable', 'vatright' ),
+			ValidationResult::UNCHECKED      => __( 'Not checked', 'vatright' ),
+			ValidationResult::FORMAT_INVALID => __( 'Wrong format', 'vatright' ),
+		);
+		return $labels[ $status ] ?? $status;
+	}
+
+	private static function registry_label( string $registry ): string {
+		$labels = array(
+			'vies'   => 'VIES',
+			'hmrc'   => 'HMRC',
+			'brreg'  => __( 'Brreg (Norway)', 'vatright' ),
+			'uid'    => __( 'UID register (Switzerland)', 'vatright' ),
+			'format' => __( 'Format check only', 'vatright' ),
+		);
+		return $labels[ $registry ] ?? $registry;
+	}
+
+	private static function supply_label( string $type ): string {
+		$labels = array(
+			Line::GOODS   => __( 'Goods', 'vatright' ),
+			Line::DIGITAL => __( 'Digital', 'vatright' ),
+			Line::SERVICE => __( 'Service', 'vatright' ),
+		);
+		return $labels[ $type ] ?? $type;
+	}
+
+	private static function scheme_label( string $scheme ): string {
+		$labels = array(
+			Scheme::REVERSE_CHARGE_SERVICES => __( 'Reverse charge on services', 'vatright' ),
+			Scheme::INTRA_EU_GOODS          => __( 'Intra-Community supply of goods', 'vatright' ),
+			Scheme::OSS_DESTINATION         => __( 'OSS destination', 'vatright' ),
+			Scheme::ORIGIN                  => __( 'Origin', 'vatright' ),
+			Scheme::DOMESTIC                => __( 'Domestic', 'vatright' ),
+			Scheme::EXPORT                  => __( 'Export', 'vatright' ),
+			Scheme::OUTSIDE_TERRITORY       => __( 'Outside the EU VAT area', 'vatright' ),
+			Scheme::ROLE_EXEMPT             => __( 'Role exemption', 'vatright' ),
+			Scheme::MIXED                   => __( 'Mixed', 'vatright' ),
+		);
+		return $labels[ $scheme ] ?? $scheme;
+	}
+
+	private static function trigger_label( string $trigger ): string {
+		$labels = array(
+			'cart'         => __( 'Cart', 'vatright' ),
+			'checkout'     => __( 'Checkout', 'vatright' ),
+			'admin'        => __( 'Admin', 'vatright' ),
+			'revalidation' => __( 'Automatic re-check', 'vatright' ),
+			'renewal'      => __( 'Renewal', 'vatright' ),
+			'backfill'     => __( 'Added after the order', 'vatright' ),
+		);
+		return $labels[ $trigger ] ?? $trigger;
 	}
 
 	public static function rule_text( string $rule ): string {

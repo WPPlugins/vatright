@@ -3,7 +3,7 @@
         'name' => 'jgalea/vatright',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '8455d5a49050b608084d598181233afc8889ff78',
+        'reference' => '6f9882ffa0b1185ea7d1e22ee66f7f07edb42335',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'jgalea/vatright' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '8455d5a49050b608084d598181233afc8889ff78',
+            'reference' => '6f9882ffa0b1185ea7d1e22ee66f7f07edb42335',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

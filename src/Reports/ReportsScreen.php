@@ -10,6 +10,10 @@ class ReportsScreen {
 	const CAPABILITY = 'view_woocommerce_reports';
 	const NONCE      = 'vatright_export';
 
+	const SCREEN_ROWS = 100;
+
+	const NOTICE_ITEMS = 10;
+
 	/** @var OssReport */
 	private $oss;
 
@@ -49,6 +53,7 @@ class ReportsScreen {
 		list( $year, $month ) = $this->intrastat_month( $_GET, $period ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$missing              = array();
 		$oss                  = $this->oss->build_for( $period );
+		$oss_missing          = OssReport::missing_currencies( $oss['rates'] );
 		$esl                  = $this->esl_or_null( $period, $missing );
 		$intrastat_orders     = array();
 		$intrastat            = $this->intrastat_or_null( $year, $month, $intrastat_orders );
@@ -71,18 +76,21 @@ class ReportsScreen {
 
 			<h2><?php esc_html_e( 'OSS return', 'vatright' ); ?></h2>
 			<p><?php echo esc_html( sprintf( /* translators: %s: conversion rule. */ __( 'Non-euro orders are converted at the %s.', 'vatright' ), $oss['rate_rule'] ) ); ?></p>
+			<?php $this->rate_notices( $oss, $period ); ?>
 			<?php $this->oss_table( $oss ); ?>
-			<?php $this->export_form( 'vatright_export_oss', $period, __( 'Download OSS CSV', 'vatright' ) ); ?>
+			<?php if ( array() === $oss_missing ) : ?>
+				<?php $this->export_form( 'vatright_export_oss', $period, __( 'Download OSS CSV', 'vatright' ) ); ?>
+			<?php endif; ?>
 
 			<h2><?php esc_html_e( 'EC Sales List', 'vatright' ); ?></h2>
 			<?php if ( null === $esl ) : ?>
 				<div class="notice notice-error inline"><p>
 					<?php
-					echo esc_html(
+					echo wp_kses_post(
 						sprintf(
 							/* translators: %s: order numbers. */
-							__( 'No ECB rate was available for these orders, so the list is not shown: %s', 'vatright' ),
-							implode( ', ', $missing )
+							esc_html__( 'No ECB rate was available for these orders, so the list is not shown: %s', 'vatright' ),
+							self::order_links( $missing )
 						)
 					);
 					?>
@@ -99,12 +107,12 @@ class ReportsScreen {
 						</tr>
 					</thead>
 					<tbody>
-						<?php foreach ( $esl as $row ) : ?>
+						<?php foreach ( array_slice( $esl, 0, self::SCREEN_ROWS ) as $row ) : ?>
 							<tr>
 								<td><?php echo esc_html( $row['customer_vat'] ); ?></td>
 								<td><?php echo esc_html( $row['country'] ); ?></td>
 								<td><?php echo esc_html( $row['type'] ); ?></td>
-								<td><?php echo esc_html( number_format( $row['net_eur'], 2, '.', '' ) ); ?></td>
+								<td><?php echo esc_html( number_format_i18n( $row['net_eur'], 2 ) ); ?></td>
 							</tr>
 						<?php endforeach; ?>
 						<?php if ( array() === $esl ) : ?>
@@ -113,6 +121,20 @@ class ReportsScreen {
 					</tbody>
 				</table>
 				</div>
+				<?php if ( count( $esl ) > self::SCREEN_ROWS ) : ?>
+					<p class="description">
+						<?php
+						echo esc_html(
+							sprintf(
+								/* translators: 1: rows shown, 2: rows in the list. */
+								__( 'Showing the first %1$s of %2$s rows. The CSV holds them all.', 'vatright' ),
+								number_format_i18n( self::SCREEN_ROWS ),
+								number_format_i18n( count( $esl ) )
+							)
+						);
+						?>
+					</p>
+				<?php endif; ?>
 				<?php $this->export_form( 'vatright_export_esl', $period, __( 'Download EC Sales List CSV', 'vatright' ) ); ?>
 			<?php endif; ?>
 
@@ -122,11 +144,11 @@ class ReportsScreen {
 			<?php if ( null === $intrastat ) : ?>
 				<div class="notice notice-error inline"><p>
 					<?php
-					echo esc_html(
+					echo wp_kses_post(
 						sprintf(
 							/* translators: %s: order numbers. */
-							__( 'No ECB rate was available for these orders, so the INTRASTAT report is not shown: %s', 'vatright' ),
-							implode( ', ', $intrastat_orders )
+							esc_html__( 'No ECB rate was available for these orders, so the INTRASTAT report is not shown: %s', 'vatright' ),
+							self::order_links( $intrastat_orders )
 						)
 					);
 					?>
@@ -144,8 +166,21 @@ class ReportsScreen {
 	}
 
 	public function export_oss(): void {
-		$period = $this->authorised_selection();
-		$csv    = OssReport::csv( $this->oss->build_for( $period ) );
+		$period  = $this->authorised_selection();
+		$report  = $this->oss->build_for( $period );
+		$missing = OssReport::missing_currencies( $report['rates'] );
+		if ( array() !== $missing ) {
+			wp_die(
+				esc_html(
+					sprintf(
+						/* translators: %s: currency codes. */
+						__( 'The OSS return cannot be exported: no ECB rate is available for %s.', 'vatright' ),
+						implode( ', ', $missing )
+					)
+				)
+			);
+		}
+		$csv = OssReport::csv( $report );
 		Csv::send( sprintf( 'oss-%s.csv', $period->slug() ), $csv[0], $csv[1] );
 	}
 
@@ -324,8 +359,9 @@ class ReportsScreen {
 					<?php endfor; ?>
 				</select>
 			</span>
+			<label for="vatright-month" data-period-kinds="quarter"><?php esc_html_e( 'INTRASTAT month', 'vatright' ); ?></label>
 			<span data-period-kinds="quarter month">
-				<label class="screen-reader-text" for="vatright-month"><?php esc_html_e( 'Month, also the month of the INTRASTAT report', 'vatright' ); ?></label>
+				<label class="screen-reader-text" for="vatright-month" data-period-kinds="month"><?php esc_html_e( 'Month', 'vatright' ); ?></label>
 				<select name="month" id="vatright-month">
 					<?php for ( $m = 1; $m <= 12; $m++ ) : ?>
 						<option value="<?php echo esc_attr( (string) $m ); ?>" <?php selected( $m, $month ); ?>><?php echo esc_html( $wp_locale->get_month( $m ) ); ?></option>
@@ -360,6 +396,55 @@ class ReportsScreen {
 	/**
 	 * @param array<string,mixed> $oss
 	 */
+	private function rate_notices( array $oss, ReportPeriod $period ): void {
+		$missing = OssReport::missing_currencies( $oss['rates'] );
+		if ( array() !== $missing ) :
+			?>
+			<div class="notice notice-error inline"><p>
+				<?php
+				echo esc_html(
+					sprintf(
+						/* translators: %s: currency codes. */
+						__( 'No ECB rate is available for %s, so the figures that need it are not shown and the OSS CSV cannot be downloaded. Reload this page later.', 'vatright' ),
+						implode( ', ', $missing )
+					)
+				);
+				?>
+			</p></div>
+			<?php
+		endif;
+		if ( array() !== array_filter( array_column( $oss['rates'], 'provisional' ) ) ) :
+			?>
+			<div class="notice notice-warning inline"><p>
+				<?php
+				echo esc_html(
+					sprintf(
+						/* translators: %s: last day of the period, as Y-m-d. */
+						__( 'The ECB rate for %s is not available yet, so figures marked provisional use the latest published rate. Check them again once it is out, before you file.', 'vatright' ),
+						$period->end()
+					)
+				);
+				?>
+			</p></div>
+			<?php
+		endif;
+	}
+
+	/**
+	 * @param array<string,mixed> $row
+	 */
+	private static function converted( array $row, string $field ): string {
+		if ( null === $row[ $field ] ) {
+			return __( 'Not available', 'vatright' );
+		}
+		$amount = number_format_i18n( $row[ $field ], 2 );
+		/* translators: %s: amount. */
+		return empty( $row['provisional'] ) ? $amount : sprintf( __( '%s (provisional)', 'vatright' ), $amount );
+	}
+
+	/**
+	 * @param array<string,mixed> $oss
+	 */
 	private function oss_table( array $oss ): void {
 		?>
 		<div style="overflow-x:auto">
@@ -379,8 +464,8 @@ class ReportsScreen {
 						<td><?php echo esc_html( $row['member_state'] ); ?></td>
 						<td><?php echo esc_html( (string) $row['rate_percent'] ); ?></td>
 						<td><?php echo esc_html( $row['supply_type'] ); ?></td>
-						<td><?php echo esc_html( number_format( $row['taxable'], 2, '.', '' ) ); ?></td>
-						<td><?php echo esc_html( number_format( $row['vat'], 2, '.', '' ) ); ?></td>
+						<td><?php echo esc_html( self::converted( $row, 'taxable' ) ); ?></td>
+						<td><?php echo esc_html( self::converted( $row, 'vat' ) ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 				<?php if ( array() === $oss['rows'] ) : ?>
@@ -390,7 +475,7 @@ class ReportsScreen {
 		</table>
 		</div>
 		<?php foreach ( $oss['rates'] as $rate ) : ?>
-			<?php if ( 'EUR' !== $rate['currency'] ) : ?>
+			<?php if ( 'EUR' !== $rate['currency'] && null !== $rate['rate'] ) : ?>
 				<p class="description">
 					<?php
 					echo esc_html(
@@ -403,6 +488,7 @@ class ReportsScreen {
 							$rate['period']
 						)
 					);
+					echo empty( $rate['provisional'] ) ? '' : ' ' . esc_html__( 'Provisional', 'vatright' );
 					?>
 				</p>
 			<?php endif; ?>
@@ -436,8 +522,8 @@ class ReportsScreen {
 							<td><?php echo esc_html( $row['member_state'] ); ?></td>
 							<td><?php echo esc_html( (string) $row['rate_percent'] ); ?></td>
 							<td><?php echo esc_html( $row['supply_type'] ); ?></td>
-							<td><?php echo esc_html( number_format( $row['taxable'], 2, '.', '' ) ); ?></td>
-							<td><?php echo esc_html( number_format( $row['vat'], 2, '.', '' ) ); ?></td>
+							<td><?php echo esc_html( self::converted( $row, 'taxable' ) ); ?></td>
+							<td><?php echo esc_html( self::converted( $row, 'vat' ) ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
@@ -458,15 +544,16 @@ class ReportsScreen {
 			?>
 			<div class="notice notice-warning inline"><p>
 				<?php esc_html_e( 'These products are missing data an INTRASTAT declaration needs:', 'vatright' ); ?>
-				<?php foreach ( $report['missing'] as $index => $product ) : ?>
-					<?php echo 0 === $index ? '' : ', '; ?>
-					<?php if ( $product['product_id'] > 0 ) : ?>
-						<a href="<?php echo esc_url( (string) get_edit_post_link( $product['product_id'] ) ); ?>"><?php echo esc_html( $product['name'] ); ?></a>
-					<?php else : ?>
-						<?php echo esc_html( $product['name'] ); ?>
-					<?php endif; ?>
-					(<?php echo esc_html( implode( ', ', array_map( array( self::class, 'field_label' ), $product['fields'] ) ) ); ?>)
-				<?php endforeach; ?>
+				<?php
+				$items = array();
+				foreach ( array_slice( $report['missing'], 0, self::NOTICE_ITEMS ) as $product ) {
+					$name    = $product['product_id'] > 0
+						? sprintf( '<a href="%s">%s</a>', esc_url( (string) get_edit_post_link( $product['product_id'] ) ), esc_html( $product['name'] ) )
+						: esc_html( $product['name'] );
+					$items[] = $name . ' (' . esc_html( implode( ', ', array_map( array( self::class, 'field_label' ), $product['fields'] ) ) ) . ')';
+				}
+				echo wp_kses_post( implode( ', ', $items ) . ' ' . self::and_more( count( $report['missing'] ) ) );
+				?>
 			</p></div>
 		<?php endif; ?>
 		<div style="overflow-x:auto">
@@ -487,8 +574,8 @@ class ReportsScreen {
 				<?php list( , $lines ) = IntrastatReport::csv( $report ); ?>
 				<?php foreach ( $lines as $line ) : ?>
 					<tr>
-						<?php foreach ( $line as $cell ) : ?>
-							<td><?php echo esc_html( (string) $cell ); ?></td>
+						<?php foreach ( array_values( $line ) as $column => $cell ) : ?>
+							<td><?php echo esc_html( self::intrastat_cell( $column, (string) $cell ) ); ?></td>
 						<?php endforeach; ?>
 					</tr>
 				<?php endforeach; ?>
@@ -499,6 +586,40 @@ class ReportsScreen {
 		</table>
 		</div>
 		<?php
+	}
+
+	/**
+	 * @param int[] $order_ids
+	 */
+	private static function order_links( array $order_ids ): string {
+		$links = array();
+		foreach ( array_slice( $order_ids, 0, self::NOTICE_ITEMS ) as $order_id ) {
+			$order   = wc_get_order( $order_id );
+			$links[] = $order instanceof \WC_Order
+				? sprintf( '<a href="%s">#%s</a>', esc_url( $order->get_edit_order_url() ), esc_html( $order->get_order_number() ) )
+				: esc_html( (string) $order_id );
+		}
+		return trim( implode( ', ', $links ) . ' ' . esc_html( self::and_more( count( $order_ids ) ) ) );
+	}
+
+	private static function and_more( int $total ): string {
+		$more = $total - self::NOTICE_ITEMS;
+		if ( $more < 1 ) {
+			return '';
+		}
+		/* translators: %s: how many more items there are. */
+		return sprintf( __( 'and %s more', 'vatright' ), number_format_i18n( $more ) );
+	}
+
+	/**
+	 * Net mass and invoice value are formatted for reading; the CSV keeps them raw.
+	 */
+	private static function intrastat_cell( int $column, string $cell ): string {
+		$decimals = array(
+			5 => 3,
+			6 => 2,
+		);
+		return isset( $decimals[ $column ] ) && is_numeric( $cell ) ? number_format_i18n( (float) $cell, $decimals[ $column ] ) : $cell;
 	}
 
 	private static function field_label( string $field ): string {

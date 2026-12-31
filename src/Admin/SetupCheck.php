@@ -101,7 +101,12 @@ class SetupCheck {
 				self::ERROR,
 				sprintf(
 					/* translators: %s: comma-separated country codes. */
-					__( 'The store is marked as registered for VAT in %s, but your tax tables have no rate for it, so sales there are charged no VAT. Add the rate.', 'vatright' ),
+					_n(
+						'The store is marked as registered for VAT in %s, but your tax tables have no rate for it, so sales there are charged no VAT. Add the rate.',
+						'The store is marked as registered for VAT in %s, but your tax tables have no rates for them, so sales there are charged no VAT. Add the rates.',
+						count( $no_rows ),
+						'vatright'
+					),
 					implode( ', ', $no_rows )
 				),
 				$tax
@@ -242,7 +247,9 @@ class SetupCheck {
 		$with_rows = array();
 		foreach ( array_merge( array( '' ), WC_Tax::get_tax_class_slugs() ) as $class ) {
 			foreach ( (array) WC_Tax::get_rates_for_tax_class( $class ) as $rate ) {
-				$with_rows[ $rate->tax_rate_country ] = true;
+				if ( ! $rate->postcode_count ) {
+					$with_rows[ $rate->tax_rate_country ] = true;
+				}
 			}
 		}
 		return array_keys( $with_rows );
